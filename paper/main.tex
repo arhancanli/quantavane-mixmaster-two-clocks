@@ -1,0 +1,704 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,url,tikz}
+\newtheorem{theorem}{Theorem}\newtheorem{proposition}[theorem]{Proposition}\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}\newcommand{\Cc}{C_c^\infty}\newcommand{\Th}{\Theta}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}\newcommand{\norm}[1]{\|#1\|}\newcommand{\jap}[1]{\langle #1\rangle}
+\newcommand{\re}{\operatorname{Re}}\newcommand{\im}{\operatorname{Im}}\newcommand{\Ran}{\operatorname{Ran}}\newcommand{\Err}{\operatorname{Err}}
+\newcommand{\Hp}{\mathcal H_+}\newcommand{\one}{\mathbf 1}\newcommand{\eps}{\varepsilon}\newcommand{\vs}{\varsigma}\newcommand{\vt}{\vartheta}
+\newcommand{\bp}{\beta_+}\newcommand{\bm}{\beta_-}\newcommand{\Ut}{\widetilde U}\newcommand{\Pt}{\widetilde P}\newcommand{\dc}{\mathsf d}
+\emergencystretch=1.8em
+\title{\vspace{-14mm}The quantum mixmaster universe with two clocks:\\ what holds for every boundary condition}
+\author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
+\date{Preprint, version 1.0, 31 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The mixmaster universe is the homogeneous universe of Bianchi type IX, a three-sphere whose three radii change independently. We study its Wheeler--DeWitt equation (diagonal metrics, finitely many variables) with two clocks, a massless scalar field $\varphi$ and the variable $T$ of a perfect fluid $P=w\rho$, $-1\le w<1$. Where the classical universe reaches zero or infinite volume $V$ at a finite value of the clock, the quantum theory needs a boundary condition. This is a wall that is put in by hand, and there are infinitely many independent choices. We prove statements that hold for every choice, that is, for every self-adjoint extension. (1) Clock $T$, every $w<1$, so dust and radiation are included: the supremum over all $T$ of the probability of $V\le\eps$ tends to $0$ for $\eps\to0$, for every state. At any finite $T$ this is trivial; the content is the uniformity in $T$. (2) Clock $T$, $w<\frac12$, no cosmological constant: the essential spectrum of the Hamiltonian is the whole real line. So no wall gives dust or radiation discrete energies, although the shape part of the Hamiltonian at fixed volume has a discrete spectrum by a theorem of Bergeron, Czuchry, Gazeau and Ma{\l}kiewicz. (3) Clock $\varphi$, cosmological constant $\Lambda>0$: for every state the volume tends to zero in probability at both ends of the clock. No quantum state rests in Einstein's static universe or stays between the wall and the curvature barrier for ever; we have no useful estimate of the time. (4) Clock $T$, no cosmological constant, positive energy of the fluid: the volume tends to infinity in probability at both ends of the clock for type IX if $w<-\frac13$, for type VIII if $w\le-\frac13$, and for the types I, II, VI$_0$, VII$_0$ for every $w<1$. Nothing is proved about chaos, and nothing here is a statement about our universe.
+\end{abstract}
+
+\section{Results}
+\subsection{The question}\label{sec:q}
+The mixmaster universe is the homogeneous universe of Bianchi type IX: space is a three-sphere with three radii that change independently. In its quantum theory one of the variables has to serve as a clock. We use two clocks side by side, a massless scalar field $\varphi$ and the variable $T$ that belongs to a perfect fluid $P=w\rho$, for example dust ($w=0$) or radiation ($w=\frac13$). The classical universe reaches the volume $V=0$ at a finite value of $T$. With the clock $\varphi$ it reaches $V=0$ only for $\varphi\to\pm\infty$; but if the cosmological constant $\Lambda$ is positive it can reach \emph{infinite} volume at a finite value of $\varphi$. Where an end is reached at a finite value of the clock, the equation does not say what comes next. One has to choose a boundary condition, that is, a self-adjoint extension of the Hamiltonian. We ask what holds for every choice. Five remarks belong to the first lines.
+\begin{itemize}\itemsep1pt
+\item \emph{The model.} The universe is homogeneous, the metric is diagonal, matter consists of a scalar field and of perfect fluids, and there are finitely many variables. Nothing below is a statement about our universe.
+\item \emph{The wall is put in by hand}, at $V=0$ for the clock $T$ and at infinite volume for the clock $\varphi$ with $\Lambda>0$. We do not show that quantum theory brings a wall about. We show that for some questions the kind of wall does not matter.
+\item \emph{At a finite value of $T$ a small probability of small volumes is trivial.} It holds in every quantum theory in which $V=0$ is a null set (\cite[Remark 5]{TC}, a consequence of Dini's theorem). The content of Theorem \ref{Tsmall} is the uniformity in $T$, that is, the limit $T\to\pm\infty$.
+\item \emph{Infinite volume lies at infinite proper time} if $\Lambda>0$. The return from there belongs to the continued clock $\varphi$ and to no observer inside the universe, as Tomasz Paw{\l}owski and Abhay Ashtekar pointed out \cite{PA}.
+\item \emph{Nothing is proved about chaos.} ``Mixmaster'' stands here for the model. Charles Misner chose the name for the behaviour of the empty universe near $V=0$ \cite{MiP}, where the shape is reflected by three walls again and again, infinitely often \cite{BKL}, and in an irregular sequence. We use the three walls, their directions and their speed. We do not use the sequence of the reflections. With the scalar field as clock the classical universe has only finitely many of them near $V=0$, because a scalar field with $p_\varphi\ne0$ ends the oscillation \cite{BK}.
+\end{itemize}
+
+\subsection{The model and its two quantum theories}\label{sec:model}
+The metric of space is $e^{2x_1}\sigma_1^2+e^{2x_2}\sigma_2^2+e^{2x_3}\sigma_3^2$ with the invariant forms $\sigma_i$ of a Bianchi type of class A, and
+\[
+x_1=\alpha+\bp+\sqrt3\,\bm,\qquad x_2=\alpha+\bp-\sqrt3\,\bm,\qquad x_3=\alpha-2\bp .
+\]
+So $V=e^{3\alpha}$ is the volume and $\beta=(\bp,\bm)\in\R^2$ the shape. In units with $8\pi G=\hbar=c=1$ and with rescaled $\varphi$ and $T$ \cite[Section 2]{C1} the constraint is
+\begin{equation}\label{oneeq}
+\Bigl(p_\alpha^2-|p_\beta|^2-p_\varphi^2-P(\alpha,\beta)-12\Lambda e^{6\alpha}-\sum_j\mu_je^{s_j\alpha}-e^{s\alpha}p_T\Bigr)\Psi=0,\qquad s=3(1-w),\quad s_j=3(1-w_j),
+\end{equation}
+with $p=-i\partial$. The curvature potential $P=e^{4\alpha}W(\beta)$ is
+\begin{equation}\label{pots}
+\begin{gathered}
+\text{IX: }3\textstyle\sum_ie^{4x_i}-6\sum_{i<j}e^{2x_i+2x_j},\qquad\text{VIII: }3(e^{2x_1}-e^{2x_2})^2+3e^{4x_3}+6e^{2x_3}(e^{2x_1}+e^{2x_2}),\\
+\text{I: }0,\qquad\text{II: }3e^{4x_1},\qquad\text{VI}_0:\ 3(e^{2x_1}+e^{2x_2})^2,\qquad\text{VII}_0:\ 3(e^{2x_1}-e^{2x_2})^2 .
+\end{gathered}
+\end{equation}
+The fluid with $-1\le w<1$ whose variable $T$ can be a clock is described as by Bernard Schutz \cite{Sch}; its energy density is a positive multiple of $p_TV^{-(1+w)}$. For $w=-1$ the clock is conjugate to the cosmological constant (unimodular gravity). The numbers $\mu_j$ belong to further fluids $P=w_j\rho$. We write $a$ for $\alpha$, $y\in\R^n$ for all variables that are neither $a$ nor the clock, $q=-i\nabla_y$, and
+\begin{equation}\label{U}
+U(a,y)=P(a,\beta)+12\Lambda e^{6a}+\sum_j\mu_je^{s_ja}.
+\end{equation}
+
+\smallskip\noindent\emph{Clock $\varphi$.} Here $y=\beta$, and the fluid with the variable $T$, if it is present, is one of the further fluids, with a fixed number $p_T$ as its $\mu_j$. (For walls that mix the values of $p_T$ see \cite[Remark 7]{TC}, for type I only.) On $L^2(\R\times\R^n,da\,dy)$ let
+\begin{equation}\label{Th}
+\Th=p^2-|q|^2-U,\qquad p=-i\partial_a,\qquad\text{on }\Cc(\R\times\R^n),
+\end{equation}
+and let $\hat\Th$ be a self-adjoint extension. The states are $\Psi_\varphi=e^{-i\varphi h}\psi$, $h=\hat\Th^{1/2}$, with unit vectors $\psi$ in $\Hp=\Ran\one_{(0,\infty)}(\hat\Th)$, and $P_\varphi(B)=\norm{\one_B\Psi_\varphi}^2$. (The negative spectrum of $\hat\Th$ belongs to imaginary $p_\varphi$ and is left out, as usual.)
+
+\smallskip\noindent\emph{Clock $T$.} Here $y$ contains $\beta$ and any number of free massless scalar fields, $\varphi$ among them, or none. On $L^2_s=L^2(\R\times\R^n,e^{sa}da\,dy)$ with the norm $\norm\cdot_s$ let
+\begin{equation}\label{H}
+H=e^{-sa}\bigl(p^2-|q|^2-U+\nu^2\bigr)\quad\text{on }\Cc(\R\times\R^n),\qquad\nu\ge0,
+\end{equation}
+and let $\hat H$ be a self-adjoint extension. The states are $\Psi_T=e^{-iT\hat H}\psi$, $\norm\psi_s=1$, and $P_T(B)=\norm{\one_B\Psi_T}_s^2$. The operator $\hat H$ represents $p_T$, and ``states with $p_T>0$'' are those in $\Ran\one_{(0,\infty)}(\hat H)$. The constant $\nu$ depends on the ordering. For $\nu=0$ the constraint (\ref{oneeq}) is the same for both clocks; the Laplace--Beltrami ordering for the clock $T$ without scalar field has $\nu=\frac s4$ \cite[Section 2.1]{TC}. With one scalar field it has $\nu=\frac s2$, and Theorems \ref{Tsmall} and \ref{Tlate} do not cover this value (Section \ref{sec:open}).
+
+\smallskip
+The operators are real, so extensions exist, as Sridip Pal and Narayan Banerjee noted for homogeneous models in general \cite{PB}. Both deficiency indices are infinite for the clock $\varphi$ with $\Lambda>0$ and no other matter, and for the clock $T$ without scalar field and further fluids, $\nu<\frac s2$ \cite[Theorems 10, 14]{C1}. So the choice of the wall contains infinitely many parameters. No proof below uses this count.
+
+\subsection{The clock $T$: small volumes and energies}
+\begin{theorem}[Small volumes]\label{Tsmall}
+Let the type be VIII or IX, $-1\le w<1$, $0\le\nu<\frac s2$, let $\Lambda$ and $\mu_j$ be real numbers of any sign and $-1\le w_j<1$.
+\begin{enumerate}\itemsep2pt
+\item[(a)] For every self-adjoint extension of $H$ and every state
+\[
+\sup_{T\in\R}P_T(V\le\eps)\to0\qquad\text{for }\eps\to0 .
+\]
+There is a constant $C$ that does not depend on the extension such that for all $\psi$ in the domain of $\hat H$, all $T\in\R$ and $0<\eps\le\frac12$
+\begin{equation}\label{rate}
+P_T(V\le\eps)\le C\,\eps^{(s-2\nu)/3}\,e^{C|\log\eps|^{3/5}}\bigl(\norm\psi_s^2+\norm{\hat H\psi}_s^2\bigr).
+\end{equation}
+\item[(b)] For $\nu=0$ the power in {\rm(\ref{rate})} is $\eps^{1-w}$, and it cannot be improved, whatever the wall is: for every self-adjoint extension there are a unit vector $\psi$ in the domain of $\hat H$ and $c>0$ with $P_0(V\le\eps)\ge c\,\eps^{1-w}(1+|\log\eps|)^{-2}$ for all small $\eps$.
+\end{enumerate}
+\end{theorem}
+\noindent The factor $e^{C|\log\eps|^{3/5}}$ is smaller than every negative power of $\eps$, up to a constant. For the types I, II, VI$_0$, VII$_0$ the statement (a) was known \cite[Proposition 9]{TC}, with $(1+|\log\eps|)^2$ in place of this factor. For the types VIII and IX it was known only for $w<-\frac13$, with the exponent $-w-\frac13$.
+
+\begin{theorem}[Energies]\label{Tspec}
+Let the type be VIII or IX, $\nu\ge0$, let $\Lambda=0$ or $w<0$, and let the further fluids satisfy $2w-1<w_j\le1$, with $\mu_j$ of any sign.
+\begin{enumerate}\itemsep1pt
+\item[(a)] If $-1\le w<\frac12$, the essential spectrum of every self-adjoint extension of $H$ is the whole real line.
+\item[(b)] If $w=\frac12$, there is a length $\ell$ such that every closed interval of length $\ell$ contains a point of the essential spectrum of every self-adjoint extension.
+\end{enumerate}
+\end{theorem}
+\noindent So with dust or radiation as clock no wall makes the values of $p_T$ discrete or bounded below. For the closed \emph{isotropic} universe with dust this is different. There $H=e^{-3a}(p^2+9e^{4a})$ on $L^2(\R,e^{3a}da)$ has a compact resolvent for every wall, so the energies are discrete. One variable for the shape is enough to destroy this (with $\bm=0$ the packets of Section \ref{sec:spec} work without the oscillator): the shape carries a kinetic energy of the opposite sign, and a large universe with a fast shape needs a long clock time to change (Section \ref{sec:spec}). Theorem \ref{Tspec} is about the essential spectrum. For $p_T>0$ and the types and values of $w$ in Theorem \ref{Tlate} (a) the spectrum is absolutely continuous. In all other cases it is open whether there are eigenvalues that lie dense, or none at all.
+
+\subsection{The clock $\varphi$ with a positive cosmological constant}
+\begin{theorem}\label{Tphi}
+Let the type be IX, $\Lambda>0$, $-1<w_j\le1$, and let $\mu_j$ be of any sign if $w_j<1$ and $\mu_j\ge0$ if $w_j=1$. For every self-adjoint extension of $\Th$:
+\begin{enumerate}\itemsep1pt
+\item[(a)] the spectrum of $\hat\Th$ in $(0,\infty)$ is purely absolutely continuous; in particular there is no eigenvalue $p_\varphi^2>0$;
+\item[(b)] for every state $\psi\in\Hp$ and every $\eps>0$ we have $P_\varphi(V\le\eps)\to1$ for $\varphi\to+\infty$ and for $\varphi\to-\infty$; even $P_\varphi\bigl(V\le e^{-3(1-\eta)|\varphi|}\bigr)\to1$ for every $\eta>0$;
+\item[(c)] for compact $I\subset(0,\infty)$ and $V_1>0$ there is a constant $C$, independent of the extension, with $\int_\R P_\varphi(V\ge V_1)\,d\varphi\le C$ for all states with $p_\varphi^2$ in $I$.
+\end{enumerate}
+The same holds without cosmological constant if the largest of the exponents $s_j$ is greater than $4$ and belongs to a positive $\mu_j$, or if all $s_j\le4$ and $\mu_j>9$ for the fluid with $w_j=-\frac13$.
+\end{theorem}
+\noindent For the types I, II, VI$_0$, VII$_0$, VIII the statements (a) and (b) with $\Lambda>0$, $\mu_j\ge0$ are contained in \cite[Theorem 2, Proposition 17]{TC}. The proof there needs a curvature potential $W\ge0$. In type IX $W$ is negative near the round shape, and this has consequences for the classical motion. There is \emph{Einstein's static universe}, round, with $e^{2a}=1/(2\Lambda)$ and $p_\varphi^2=3/(4\Lambda^2)$. For $p_\varphi^2<3/(4\Lambda^2)$ the curvature forms a barrier (Figure \ref{fig:barrier}): a large round universe that contracts is turned back at the barrier, a wall at infinite volume sends it to the barrier again, and so it can go back and forth for ever without becoming small. Theorem \ref{Tphi} says that no quantum state does this. The state leaks through the barrier, with probability one. \emph{We have no useful estimate of the time.} The constant $C$ in (c) depends on $\Lambda$ and $I$, and it is very large for small $\Lambda$: for the closed isotropic universe with $p_\varphi^2=\frac14$ our program finds the longest mean time at $a\ge0$, over all walls, to be $1.9$, $7.8$, $83$ and $1.6\cdot10^4$ for $\Lambda=1,\frac12,\frac14,\frac18$ (expected total time in units of the rescaled $\varphi$, with $8\pi G=1$, for states with $p_\varphi^2$ close to $\frac14$; an illustration, not a proof).
+
+\begin{figure}[t]\centering
+\begin{tikzpicture}[scale=.92]
+\begin{scope}
+\draw[->] (-3.1,0)--(2.2,0) node[below]{\small $a$};\draw[->] (-3.0,-1.6)--(-3.0,2.6);
+\draw[thick] plot[domain=-2.9:.95,samples=70] (\x,{.62*(9*exp(4*(\x-.55)*.62)-6*exp(6*(\x-.55)*.62))});
+\draw[dashed,gray] (1.75,-1.6)--(1.75,2.5);\node[gray] at (1.75,2.75){\footnotesize wall};
+\draw[thick,<->] (.92,.62)--(1.7,.62);
+\draw[thick,->] (-.35,.62)--(-2.5,.62);
+\draw[thick,densely dotted,->] (.8,.62)--(-.25,.62);
+\node at (-1.75,.95){\footnotesize small};\node at (1.32,.95){\footnotesize large};\node at (-.4,-2.05){\small (a) clock $\varphi$, $\Lambda>0$};
+\end{scope}
+\begin{scope}[xshift=7.6cm,yshift=.4cm,scale=.95]
+\draw[thick] (2.4,0)--(-1.2,2.078)--(-1.2,-2.078)--cycle;
+\draw[->] (.6,1.039)--(.35,.606);\draw[->] (.6,-1.039)--(.35,-.606);\draw[->] (-1.2,0)--(-.7,0);
+\draw[->] (2.4,0)--(1.4,0);\draw[->] (-1.2,2.078)--(-.7,1.212);\draw[->] (-1.2,-2.078)--(-.7,-1.212);
+\fill (0,0) circle(1.1pt);
+\node at (.6,-2.75){\small (b) the shape at a small volume};
+\end{scope}
+\end{tikzpicture}
+\caption{(a) The curvature barrier $9e^{4a}-12\Lambda e^{6a}$ of the round universe, with arrows at the height $p_\varphi^2$. Classically a large universe can stay between the barrier and the wall at infinite volume; the quantum state leaks to small volumes (dotted). (b) For $a\to-\infty$ the shape moves in a triangle with the walls $x_i=0$ at the distance $|a|/2$ from the centre. When $a$ grows, the walls move inwards with half the speed of light and the corners with the speed of light (arrows). The proof of Theorem \ref{Tsmall} measures the energy along a field that points to the centre with almost the speed of light.}\label{fig:barrier}
+\end{figure}
+
+\subsection{The clock $T$: late times}
+\begin{theorem}\label{Tlate}
+Let $\Lambda=0$, $0\le\nu<\frac s2$, and let the further fluids satisfy $w<w_j<1$, with $\mu_j$ of any sign.
+\begin{enumerate}\itemsep1pt
+\item[(a)] Let the type be I, II, VI$_0$ or VII$_0$ and $-1\le w<1$; or VIII and $w\le-\frac13$; or IX and $w<-\frac13$. For every self-adjoint extension of $H$ the spectrum of $\hat H$ in $(0,\infty)$ is purely absolutely continuous, and for every state with $p_T>0$ and every $V_0$
+\[
+P_T(V\le V_0)\to0\qquad\text{for }T\to+\infty\text{ and for }T\to-\infty .
+\]
+\item[(b)] For type IX and $w=-\frac13$ the same holds for the spectrum in $(9,\infty)$ and the states with $p_T>9$.
+\end{enumerate}
+For $w=-1$ a cosmological constant $\Lambda\ne0$ is allowed as well, with $p_T+12\Lambda>0$ in place of $p_T>0$.
+\end{theorem}
+\noindent For type I with $\nu=0$ and no further fluids this is contained in \cite[Theorem 1 (iii)]{TC}. For the isotropic universe of type IX with $w=-\frac13$ and a scalar field the constraint is $p_\alpha^2=p_\varphi^2+(p_T-9)e^{4\alpha}$. It can expand for ever for $p_T>9$, and it recollapses for $p_T<9$. Theorem \ref{Tlate} says nothing about type IX with dust or radiation. Classically these universes recollapse. Theorem \ref{Tsmall} bounds the probability of small volumes uniformly in $T$, but a wall may pump up the largest volume from cycle to cycle, and we do not know where the volume goes.
+
+\begin{table}[t]\centering\small\renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{5pt}
+\begin{tabular}{|l|l|p{8.0cm}|}\hline
+clock & universe & for every wall and every state\\\hline
+$\varphi$ & IX, $\Lambda>0$ & $V\to0$ in probability at both ends (Theorem \ref{Tphi})\\
+$\varphi$ & IX, $\Lambda\le0$ & the same; there is only one extension \cite{P,C3}\\
+$T$ & VIII, IX; any $w<1$, any $\Lambda$ & $\sup_TP_T(V\le\eps)\to0$ (Theorem \ref{Tsmall})\\
+$T$ & VIII, IX; $w<\frac12$, $\Lambda=0$ & essential spectrum $\R$ (Theorem \ref{Tspec})\\
+$T$ & IX, $w<-\frac13$; VIII, $w\le-\frac13$; $p_T>0$ & $V\to\infty$ in probability at both ends (Theorem \ref{Tlate})\\
+$T$ & II, VI$_0$, VII$_0$; any $w<1$, $p_T>0$ & the same (Theorem \ref{Tlate})\\\hline
+\end{tabular}
+\caption{The main cases. In the last two rows $\Lambda=0$ or $w=-1$. The precise conditions on $\Lambda$ and on further fluids are in the theorems.}\label{tab}
+\end{table}
+
+\subsection{What this means, and what it does not mean}\label{sec:mean}
+\emph{The same universe, two answers.} Take the mixmaster universe with a scalar field and a positive cosmological constant. With the scalar field as clock its volume tends to zero in probability at both ends, for every wall (Theorem \ref{Tphi}). If the cosmological constant is the momentum of the clock, $w=-1$, the volume tends to infinity in probability at both ends, for every wall (Theorem \ref{Tlate}). There is no contradiction. The two theories start from one equation, but they have different scalar products and different boundary conditions. For type I with $\Lambda=0$ we showed that they have no state in common if the walls conserve the momenta \cite[Proposition 4]{TC}; for type IX this has not been studied.
+
+\emph{Discrete and dense spectra.} Herv\'e Bergeron, Ewa Czuchry, Jean-Pierre Gazeau and Przemys{\l}aw Ma{\l}kiewicz proved that the anisotropic part of the mixmaster Hamiltonian, in our notation $-\Delta_\beta+e^{4a}W$ at a fixed volume, has a purely discrete spectrum for every volume \cite{BCGMs}. Theorem \ref{Tspec} is about the full operator, in which the volume is a variable too and its kinetic energy has the opposite sign. Both statements are true. The mechanism behind the first, the zero-point energy in a narrow channel, is a tool in the proof of the second.
+
+\emph{Mean values.} As in \cite[Remark 11]{TC} Theorem \ref{Tsmall} implies for $\nu=0$ that for every state and every wall $\jap V_T\ge c(\psi)>0$ for all $T$ (the value $+\infty$ is allowed), and that $\sup_T\jap{V^{-r}}_T$ is finite for $0\le r<1-w$ and $\psi$ in the domain of $\hat H$. There is no smallest volume that all states have in common, and for $w\ge0$ these bounds do not exclude an infinite mean energy density $\jap{p_TV^{-(1+w)}}$. No repulsive force has been found.
+
+\emph{Limits.} The results concern homogeneous models, these two clocks, this form of the constraint and probabilities at a fixed value of the clock. They do not say whether our universe had a beginning, and they say nothing about the full quantum theory of gravity or about loop quantum cosmology.
+
+\subsection{What was known, and what is added}\label{sec:earlier}
+\emph{Our own papers.} Three public preprints are close to this one. (1) \emph{Fast and slow clocks} \cite{TC} has the same question for type I. For the types VIII and IX with the clock $T$ it contains Theorem \ref{Tsmall} (a) only for $w<-\frac13$ and with a weaker exponent; with the clock $\varphi$ and $\Lambda>0$ it treats every type of class A except IX. It names as open: type IX with $\Lambda>0$; the types VIII and IX with dust or radiation as clock; late times with the clock $T$ for the types with curvature. Theorem \ref{Tphi} settles the first point, Theorem \ref{Tsmall} the second, and Theorem \ref{Tlate} a part of the third. The question of Theorem \ref{Tspec} was not asked there. (2) \emph{Quantum recollapse} \cite{P} treats the clock $\varphi$ where the extension is unique. Type IX with $\Lambda\le0$ is one of its cases, and the commutator that we use comes from there. (3) \emph{Quantum mixmaster} \cite{C3} proves that for type IX with the clock $\varphi$ and $\Lambda\le0$ there is exactly one extension. Together with \cite{P,C3} Theorem \ref{Tphi} says: in type IX with the scalar clock and without further matter the volume tends to zero in probability at both ends for every value of $\Lambda$ and every wall. New in this paper, compared with these three, are the inward field of Section \ref{sec:small}, the packets in a channel of Section \ref{sec:spec}, and in Section \ref{sec:phi} the comparison of a gain on the far left with a loss by propagation, which removes the condition $W\ge0$.
+
+\emph{The mixmaster universe.} Misner named the model and started its quantum theory \cite{MiP,Mi}. Vladimir Belinskii, Isaak Khalatnikov and Evgeny Lifshitz described the oscillations at the singularity \cite{BKL}. Xue-feng Lin and Robert Wald proved that type IX universes with suitable matter recollapse \cite{LW}, and Donald Marolf studied the quantum recollapse in vacuum, with observables in place of a clock \cite{Ma2}. The discrete spectrum of the shape part \cite{BCGMs} belongs to a class of examples that Barry Simon studied in 1983 \cite{Si}: a narrow channel costs zero-point energy, so the region where the potential is small does not have to be bounded. We use the same zero-point energy in Section \ref{sec:spec}. Together with W{\l}odzimierz Piechocki the authors of \cite{BCGMs} also quantised the volume, with affine coherent states \cite{BCGM1,BCGM2}. This adds a repulsive potential to the equation, and in an adiabatic approximation the empty mixmaster universe has a smooth bounce; for the semiclassical dynamics see also \cite{BCMG}. In the present paper nothing is added to the equation; the wall is a boundary condition, and we make no approximation. In the limit in which the walls become hard, Axel Kleinschmidt, Michael Koehn and Hermann Nicolai showed for the cosmological billiards of supergravity that the wave function tends to zero at the singularity \cite{KKN,KN}. This concerns the size of the wave function and not probabilities at late clock times. Claus Kiefer, Nick Kwidzinski and Dennis Piontek formulated criteria on the wave function for the avoidance of singularities in the types of class A and worked them out for type I \cite{KKP}; Kiefer, Kwidzinski and Piechocki studied the classical dynamics of the general type IX universe near the singularity \cite{KKPi}. Daniel Berkowitz found solutions of the equations of the types VIII and IX, also with $\Lambda$ \cite{Bz}.
+
+\emph{Clocks and walls.} That a clock which meets the singularity at a finite time avoids it in the quantum theory was conjectured by Mark Gotay and Jacques Demaret \cite{GD}; Nivaldo Lemos gave counterexamples with other clocks \cite{Le91}. For flat isotropic universes Steffen Gielen and Luc\'{\i}a Men\'endez-Pidal compared the clocks for one and the same equation \cite{GM1,GM2}, and they treated the clock conjugate to $\Lambda$ in a type I model with two equal directions \cite{GM4}. Paw{\l}owski and Ashtekar determined all extensions of the flat isotropic model with $\Lambda>0$ and the clock $\varphi$ and found that wave packets run into both singularities for each of them \cite{PA}. Gielen studied boundary conditions at the singularity of closed isotropic universes in which $\Lambda$ is a constant of integration \cite{Gi}. Martin Bojowald and Pip Petersen \cite{BP} and Pedro Labra\~na and Paulo Medero \cite{LaM} studied tunnelling out of or into trapped oscillating states of isotropic universes, by approximate methods. Discrete energies of a flat isotropic universe with dust and $\Lambda<0$ were found by Dipayan Mukherjee, Harkirat Singh Sahota and S.~Shankaranarayanan \cite{MSS}. More of the history is in \cite[Section 1.6]{TC}.
+
+\emph{Methods.} Energies along a vector field are a standard tool for wave equations; see Cathleen Morawetz \cite{Mor}. That a positive commutator implies integrability along the evolution is due to Calvin Putnam \cite{Pu} and Tosio Kato \cite{Ka2}, who also studied commutators with $\tanh$ \cite{Ka3}.
+
+We searched INSPIRE and GitHub on 31 December 2026, mostly titles and abstracts. The search was limited, and we make no claim of priority.
+
+\section{Small volumes: proof of Theorem \ref{Tsmall}}\label{sec:small}
+\subsection{The potential along an inward field}
+Let $n_1=(\frac12,\frac{\sqrt3}2)$, $n_2=(\frac12,-\frac{\sqrt3}2)$, $n_3=(-1,0)$. These are unit vectors with the sum $0$, and $x_i=a+2n_i\cdot\beta$. Let $e_i=e^{2x_i}$, so $e_1e_2e_3=e^{6a}$, and let $\vs_1=\vs_2=1$, $\vs_3=1$ for type IX and $\vs_3=-1$ for type VIII. Then
+\begin{equation}\label{Pe}
+P=3\sum_ie_i^2-6\sum_{i<j}\vs_i\vs_je_ie_j .
+\end{equation}
+For type VIII $P\ge0$. For type IX $P\ge-9e^{4a}$: let $g_i=e_ie^{-2a}$, so $g_1g_2g_3=1$, and $S=g_1+g_2\ge2G$, $G^2=g_1g_2$. Then $W=3S^2-12G^2+3G^{-4}-6G^{-2}S$. If $2G\le G^{-2}$, the minimum over $S$ is $-12G^2\ge-12\cdot2^{-2/3}>-9$; otherwise it is $3G^{-4}-12G^{-1}\ge-9$, at $S=2G$. We put $\Pt=P+9e^{4a}\ge0$, so $\partial_a\Pt=4\Pt$.
+
+For $0<\dc\le\frac18$ let $l=\dc^{-2}$ and
+\[
+c_\dc(\beta)=-(1-\dc)\,\frac{\beta}{(l^2+|\beta|^2)^{1/2}},\qquad Z=\partial_a+c_\dc\cdot\nabla_\beta .
+\]
+Then $|c_\dc|\le1-\dc$, the matrix $(\partial_jc_k)$ is symmetric with norm at most $1/l$, and $|\operatorname{div}c_\dc|\le2/l$. For every vector field $Z=\partial_a+c\cdot\nabla_\beta$ we have, with $\xi_i=Zx_i=1+2n_i\cdot c$,
+\begin{equation}\label{ZP}
+ZP=12\sum_i\xi_ie_i^2-12\sum_{i<j}\vs_i\vs_j(\xi_i+\xi_j)e_ie_j .
+\end{equation}
+
+\begin{lemma}\label{inward}
+Let $0<\dc\le\frac18$, $0<\kappa\le1$, $\tau=\min(\frac\dc{144},\frac{\sqrt\kappa}{18})$ and $L=\log\frac1\tau$. Then $ZP\le13\,\dc\,\Pt+\kappa$ at all points with $a\le-\max(L/\dc,\,2\sqrt2\,\dc^{-5/2})$.
+\end{lemma}
+\begin{proof}
+We have $|\xi_i|\le3$. Number the indices such that $e_i\ge e_j\ge e_k$.
+
+\emph{Case 0:} $e_i\le\tau$. Then $|ZP|\le12(9+18)\tau^2=324\tau^2\le\kappa$.
+
+In the other cases $a+2n_i\cdot\beta\ge-\frac L2$. Since $|a|\ge8L$, this gives $|\beta|\ge\frac14|a|\ge\dc^{-5/2}/\sqrt2=l(2\dc)^{-1/2}$. So $c_\dc=-(1-\dc')\hat\beta$ with $\hat\beta=\beta/|\beta|$ and $\dc\le\dc'\le2\dc$. The number $n_i\cdot\beta$ is the largest of the three, and the $n$'s are $120$ degrees apart. Hence $n_i\cdot\hat\beta\ge\frac12$ and $\xi_i=1-2(1-\dc')n_i\cdot\hat\beta\le\dc'\le2\dc$.
+
+\emph{Case 1 (one wall):} $e_i>\tau$, $e_j\le\tau e_i$. The first term of (\ref{ZP}) with the index $i$ is at most $24\dc\,e_i^2$, and all others together are at most $(72\tau^2+216\tau)e_i^2\le288\tau e_i^2$. Moreover $P\ge3e_i^2-18\tau e_i^2\ge2e_i^2$. So $ZP\le(12\dc+144\tau)P\le13\dc P$.
+
+\emph{Case 2 (corners and channels):} $e_i>\tau$, $e_j>\tau e_i>\tau^2$. Then $e_ie_k$, $e_je_k$ and $e_k^2$ are at most $e^{6a}/e_j\le\tau^{-2}e^{6a}$. The terms with the index $k$ contribute at most $180\tau^{-2}e^{6a}$ to $ZP$ and at most $15\tau^{-2}e^{6a}$ to $P$. For the pair $i,j$ let $\vs=\vs_i\vs_j$ and $P_{ij}=3(e_i-\vs e_j)^2$. With $m=\frac12(\xi_i+\xi_j)$ and $D=\frac12(\xi_j-\xi_i)$
+\[
+ZP_{ij}=12(e_i-\vs e_j)(\xi_ie_i-\vs\xi_je_j)=12m(e_i-\vs e_j)^2-12D(e_i^2-e_j^2).
+\]
+Here $D=(1-\dc')(n_i-n_j)\cdot\hat\beta\ge0$, because $e_i\ge e_j$. So the last term is not positive. Further $m=1-n_k\cdot c_\dc=1+(1-\dc')n_k\cdot\hat\beta$. The vectors $-n_k$ and $(n_i-n_j)/\sqrt3$ are an orthonormal basis. The component $b$ of $\beta$ along the second one satisfies $0\le4\sqrt3\,b=\log(e_i/e_j)\le L$. The first component is $n_i\cdot\beta+n_j\cdot\beta=2n_i\cdot\beta-\sqrt3b\ge|\beta|-\frac L4>0$. So
+\[
+n_k\cdot\hat\beta\le-1+\frac b{|\beta|}\le-1+\frac{L}{\sqrt3\,|a|}\le-1+\dc,\qquad0\le m\le1-(1-2\dc)(1-\dc)\le3\dc .
+\]
+Hence $ZP\le12\dc P_{ij}+180\tau^{-2}e^{6a}\le12\dc P+360\tau^{-2}e^{6a}$. Since $\kappa\ge324\tau^2$ and $6|a|\ge48L$, the last term is at most $\kappa$.
+\end{proof}
+\noindent In Case 2 only a field that points inwards almost with the speed of light works, and $-\hat\beta$ is such a direction in all three corners at once. The negative part of the potential of type IX does no harm: we never divide by $P$ where it can be negative.
+
+\subsection{Waves grow slowly towards large volumes}
+\begin{lemma}\label{growth}
+Let $y=(\beta,z)\in\R^2\times\R^m$, $U=P(a,\beta)+U_1(a)$ with a smooth real function $U_1$, $|U_1|\le C_1e^{k_0a}$ for $a\le0$, $k_0>0$, and $\nu\ge0$. For $A\ge1$ and $\phi_0\in\Cc((-A-1,-A)\times\R^{2+m})$ let $\eta$ be the smooth solution of $(\Th+\nu^2)\eta=\phi_0$ that vanishes for $a\le-A-1$. Then
+\begin{equation}\label{GA}
+\norm{\eta(a)}+\norm{\eta'(a)}\le C\,e^{\nu A+CA^{3/5}}\int\norm{\phi_0}\,da\qquad(a\le0)
+\end{equation}
+with a constant $C$ that does not depend on $A$ and $\phi_0$. Here $\norm\cdot$ is the norm of $L^2(\R^{2+m})$ at fixed $a$, and $\eta'=\partial_a\eta$.
+\end{lemma}
+\begin{proof}
+For $a\le-R_0$ we use the field $c=c_\dc$ with $\dc=\dc(a)=2|a|^{-2/5}$, $l=\dc^{-2}$. Let $r=\nu$ if $\nu>0$ and $r=\dc(a)$ if $\nu=0$. We choose $R_0$ so large that for $a\le-R_0$ we have $\dc\le\frac18$, that $\kappa=\frac14\dc r^2\le1$ and $36e^{4a}\le\kappa$, and that Lemma \ref{inward} applies. The last point is possible, because $2\sqrt2\dc^{-5/2}=\frac12|a|$ and $L/\dc=O(|a|^{2/5}\log|a|)$. The equation is
+\[
+\eta''=\Delta\eta-Q\eta+G,\qquad Q=\Pt+r^2,\quad G=(9e^{4a}-U_1+\nu^2+r^2)\eta-\phi_0 .
+\]
+At fixed $a$ the function $\eta$ has compact support, since waves have finite speed. Let
+\begin{align*}
+E(a)&=\int\Bigl\{\tfrac12|\eta'|^2+\re\bar\eta'\,c\cdot\nabla\eta+\tfrac12|\nabla\eta|^2+\tfrac12Q|\eta|^2\Bigr\}dy\\
+&=\int\Bigl\{\tfrac12|Z\eta|^2+\tfrac12\bigl(|\nabla\eta|^2-|c\cdot\nabla\eta|^2\bigr)+\tfrac12Q|\eta|^2\Bigr\}dy .
+\end{align*}
+Since $|c|\le1-\dc$,
+\begin{equation}\label{Elow}
+E\ge\tfrac\dc2\bigl(\norm{\eta'}^2+\norm{\nabla\eta}^2\bigr)+\tfrac12\int Q|\eta|^2dy,\qquad E\ge\tfrac12\norm{Z\eta}^2+\tfrac12r^2\norm\eta^2 .
+\end{equation}
+Integration by parts gives
+\begin{align}
+E'={}&\tfrac12\int(Z\Pt)|\eta|^2-\tfrac12\int\operatorname{div}c\,\bigl(|\eta'|^2-|\nabla\eta|^2-Q|\eta|^2\bigr)-\re\int(\partial_jc_k)\,\partial_j\bar\eta\,\partial_k\eta\notag\\
+&+\re\int\bar G\,Z\eta+\re\int\bar\eta'(\partial_ac)\cdot\nabla\eta+rr'\norm\eta^2 .\label{Eprime}
+\end{align}
+We estimate the terms with (\ref{Elow}). (i) $Z\Pt=ZP+36e^{4a}\le13\dc\Pt+2\kappa$, so the first term is at most $13\dc E+\kappa\norm\eta^2\le14\dc E$. (ii) The two terms with $\partial_jc_k$ are at most $\frac1l(\frac4\dc+2)E\le6\dc E$. (iii) $(\nu^2+r^2)\norm\eta\norm{Z\eta}\le(2\nu+2\dc)E$. (iv) The term with $9e^{4a}-U_1$ is at most $Cr^{-1}e^{k'a}E$ with $k'=\min(4,k_0)$, and $\phi_0$ contributes at most $\norm{\phi_0}(2E)^{1/2}$. (v) $|\partial_ac|\le|\dc'|+|l'|/l\le3|\dc'|/\dc=\frac65|a|^{-1}$, where $\dc'$, $l'$ are derivatives in $a$. So the term with $\partial_ac$ is at most $\frac65|a|^{-1}E/\dc=\frac35|a|^{-3/5}E$. (vi) $rr'\norm\eta^2\le2(|r'|/r)E\le|a|^{-1}E$. Together
+\[
+(E^{1/2})'\le\bigl(\nu+C|a|^{-2/5}+Cr^{-1}e^{k'a}\bigr)E^{1/2}+\norm{\phi_0}\qquad(a\le-R_0).
+\]
+The integral of $|a|^{-2/5}$ over $(-A-1,-R_0)$ is at most $\frac53(A+1)^{3/5}$, and $r^{-1}e^{k'a}$ is integrable. So $E^{1/2}\le Ce^{\nu A+CA^{3/5}}\int\norm{\phi_0}da$ there. By (\ref{Elow}) $\norm\eta+\norm{\eta'}$ is at most $E^{1/2}$ times a power of $|a|$. On $[-R_0,0]$ we use the energy with $c=0$ and $r=1$. At $a=-R_0$ it is at most $CE$, and it grows at most by a constant factor and by $C\int\norm{\phi_0}da$ there, because $0\le\partial_a\Pt=4\Pt$.
+\end{proof}
+
+\subsection{Every extension}
+\begin{proof}[Proof of Theorem \ref{Tsmall} (a)]
+The function $U_1=12\Lambda e^{6a}+\sum_j\mu_je^{s_ja}$ satisfies the condition of Lemma \ref{growth}, because all $s_j>0$. Let $G_A=Ce^{\nu A+CA^{3/5}}$ be the factor in (\ref{GA}). We use a duality argument \cite[Lemma 8]{TC} and repeat its short proof. Let $f$ be in the domain of the adjoint $H^*$, let $\phi_0$ and $\eta$ be as in Lemma \ref{growth}, and let $\chi(a)$ be smooth, $\chi=1$ for $a\le-1$ and $\chi=0$ for $a\ge0$. Then $\chi\eta\in\Cc$ and $e^{sa}H(\chi\eta)=\phi_0-2\chi'\eta'-\chi''\eta$, so
+\[
+\int\!\!\int\bar f\phi_0\,dy\,da=\ip{H^*f}{\chi\eta}_s+\int\!\!\int\bar f(2\chi'\eta'+\chi''\eta)\,dy\,da .
+\]
+The right-hand side is at most $CG_A(\norm{H^*f}_s+\norm f_s)\norm{\phi_0}_{L^2}$. The supremum over $\phi_0$ gives
+\begin{equation}\label{dual}
+\int_{-A-1}^{-A}\norm{f(a)}^2da\le CG_A^2\bigl(\norm f_s^2+\norm{H^*f}_s^2\bigr)\qquad\text{for all }f\in D(H^*).
+\end{equation}
+\emph{No boundary condition is used.} We multiply by $e^{-sA}$ and sum over $A,A+1,\dots$, where $A=\frac13|\log\eps|$. Since $2\nu<s$ and $(A+j)^{3/5}\le A^{3/5}+j^{3/5}$,
+\[
+\int_{\{V\le\eps\}}|f|^2e^{sa}da\,dy\le C\,e^{-(s-2\nu)A+CA^{3/5}}\bigl(\norm f_s^2+\norm{H^*f}_s^2\bigr).
+\]
+(For $\eps>e^{-3}$ this is trivial with a large $C$.) The extension $\hat H$ is a restriction of $H^*$. So we may take $f=\Psi_T=e^{-iT\hat H}\psi$ for $\psi$ in the domain of $\hat H$, and $\norm{\hat H\Psi_T}_s=\norm{\hat H\psi}_s$. This is (\ref{rate}). The domain is dense, and $P_T(B)^{1/2}$ is a seminorm in $\psi$ that is at most $\norm\psi_s$. So $\sup_TP_T(V\le\eps)\to0$ for every state.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{Tsmall} (b)]
+Let $0\ne\phi\in\Cc(\R^n)$, and let $\eta$ be the solution of $\Th\eta=0$ for $a\le0$ with $\eta=\phi$, $\eta'=i\phi$ at $a=0$. Let $e_0(a)$ be the sum of $9e^{4a}$ and of those terms $12|\Lambda|e^{6a}$, $|\mu_j|e^{s_ja}$ that have a negative coefficient in $U$. The energy $e=\norm{\eta'}^2+\norm{\nabla\eta}^2+\int(U+e_0)|\eta|^2dy$ satisfies $e'\ge-2e_0\norm\eta e^{1/2}$, because $U+e_0\ge0$ does not decrease in $a$. As $|a|e_0(a)$ is integrable at $-\infty$, Gronwall's inequality gives $\norm{\eta'(a)}\le C$ and $\norm{\eta(a)}\le C(1+|a|)$ for $a\le0$.
+
+Let $\chi$ be as in the proof of (a) and $g=\chi\eta$. Then $g$ and $e^{-sa}\Th g=e^{-sa}(-2\chi'\eta'-\chi''\eta)$ are in $L^2_s$, so $g\in D(H^*)$. For $f\in D(H^*)$ let $B(f,g)=\ip{H^*f}g_s-\ip f{H^*g}_s$. Let $\rho(a)$ be smooth, $\rho=1$ for $a\ge-A$, $\rho=0$ for $a\le-A-1$, with derivatives that are bounded independently of $A$. As $\rho g\in\Cc$, we have $\ip{H^*f}{\rho g}_s=\ip f{H(\rho g)}_s$ and therefore
+\begin{equation}\label{bform}
+B(f,g)=-\lim_{A\to\infty}\int\!\!\int\bar f\,(2\rho'g'+\rho''g)\,dy\,da .
+\end{equation}
+For $f=g$ an integration by parts in the last term gives
+\[
+B(g,g)=-\int(\bar\eta\eta'-\bar\eta'\eta)\,dy=-2i\norm\phi^2\ne0,
+\]
+because this integral does not depend on $a$. Suppose that $B(f,g)=0$ for all $f$ in the domain of $\hat H$. Then $g$ is in the domain of $\hat H^*=\hat H$, and $B(g,g)=0$, a contradiction. So there is an $f$ in the domain of $\hat H$ with $B(f,g)\ne0$. The integral in (\ref{bform}) is at most $C(1+A)\bigl(\int_{-A-1}^{-A}\norm{f(a)}^2da\bigr)^{1/2}$ in absolute value, and its limit is not $0$. Hence $\int_{-A-1}^{-A}\norm{f(a)}^2da\ge c(1+A)^{-2}$ for large $A$, and
+\[
+\int_{\{V\le\eps\}}|f|^2e^{sa}da\,dy\ge c\,e^{-s(A+1)}(1+A)^{-2}\qquad(\eps=e^{-3A}).
+\]
+Take $\psi=f/\norm f_s$.
+\end{proof}
+\noindent The statement (b) concerns some states at one time. It is not a lower bound for all states.
+
+\section{Energies: proof of Theorem \ref{Tspec}}\label{sec:spec}
+We construct for every real $E$ approximate eigenfunctions of $H$ in $\Cc$. Such functions lie in the domain of every extension. They sit at a large volume $e^{3t}$ in the channel $x_1=x_2$ of the potential, where the shape in the direction $\bm$ is in the ground state of an oscillator.
+
+Let $0\le\kappa<1$, $t\ge1$, and let $\vs=1$ for type IX, $\vs=-1$ for type VIII. New variables $b,x,z$ are defined by
+\[
+a=t+b,\qquad\bp=\tfrac{1-\kappa}2t+x,\qquad\bm=e^{-(3-\kappa)t/2}z,\qquad|b|\le1,\ |x|\le1,\ |\bm|\le1 .
+\]
+With $M=e^{2a+2\bp}=e^{(3-\kappa)t+2b+2x}$ and $\theta=2\sqrt3\,\bm$ we have $e_1=Me^\theta$, $e_2=Me^{-\theta}$, $e_3=e^{2a-4\bp}=e^{2\kappa t+2b-4x}$ and
+\[
+P=12M^2\sinh^2\theta-12\vs Me_3\cosh\theta+3e_3^2 .
+\]
+Since $12M^2\theta^2=(12M)^2\bm^2$, the function
+\[
+g(b,x,z)=\Bigl(\frac\omega\pi\Bigr)^{1/4}e^{-\omega z^2/2},\qquad\omega=12e^{2b+2x},
+\]
+is the normalised ground state (in $z$) of $-\partial_{\bm}^2+12M^2\theta^2$, with the energy $12M$. Hence
+\begin{gather*}
+(-\partial_{\bm}^2+P)g=\bigl(12M(1-\vs e_3)+3e_3^2+\varrho\bigr)g,\qquad\varrho=12M^2(\sinh^2\theta-\theta^2)-12\vs Me_3(\cosh\theta-1),\\
+|\varrho|\le C(z^4+e^{2\kappa t}z^2)\qquad\text{for }|\bm|\le1,
+\end{gather*}
+because $M\bm^2=e^{2b+2x}z^2$. Let $U_1=12\Lambda e^{6a}+\sum_j\mu_je^{s_ja}$, let $m_*$ be the largest of the numbers $3+\kappa$, $s$, $s_j$, and $6$ if $\Lambda\ne0$, and
+\[
+N=K_0e^{m_*t/2},\qquad\mathcal V_t(b,x)=N^{-2}\bigl(12M(1-\vs e_3)+3e_3^2+U_1+Ee^{sa}\bigr).
+\]
+The terms in the bracket have the exponents $3-\kappa$, $3+\kappa$, $4\kappa\le3+\kappa$, $6$, $s_j$, $s$ in $t$. So $\mathcal V_t$ and all its derivatives are bounded uniformly in $t$, and $|\mathcal V_t|\le\frac14$ if $K_0$ is large. The equation
+\[
+\partial_bS=\bigl((\partial_xS)^2+\mathcal V_t\bigr)^{1/2},\qquad S(0,x)=x,
+\]
+has a smooth solution for $|b|,|x|\le b_0$, where $b_0>0$ and the bounds of the derivatives do not depend on $t$. Let $\chi\in\Cc(\{|b|,|x|<b_0\})$, let $\zeta\in\Cc((-1,1))$ be $1$ near $0$, let $\chi_1$ be a fixed function in $\Cc$ of the scalar fields, and
+\[
+\psi_t=e^{-st/2+(3-\kappa)t/4}\,\chi(b,x)\,\zeta(\bm)\,g(b,x,z)\,\chi_1\,e^{iNS(b,x)} .
+\]
+Since $d\bm=e^{-(3-\kappa)t/2}dz$, $\norm{\psi_t}_s$ tends to a positive number. By $(\partial_bS)^2-(\partial_xS)^2=\mathcal V_t$ the terms of the order $N^2$ cancel, and
+\begin{multline*}
+e^{sa}(H-E)\psi_t=e^{-st/2+(3-\kappa)t/4}\zeta\chi_1e^{iNS}\Bigl\{-iN\bigl[2\partial_bS\,\partial_b-2\partial_xS\,\partial_x+\partial_b^2S-\partial_x^2S\bigr]\\
+-(\partial_b^2-\partial_x^2)+\nu^2-\varrho\Bigr\}(\chi g)+\text{terms with derivatives of }\zeta\text{ and }\chi_1 .
+\end{multline*}
+The derivatives of $g$ in $b$ and $x$ are bounded in $L^2(dz)$, and $\norm{\varrho g}\le Ce^{2\kappa t}\le CN$. The derivatives of $\chi_1$ give a bounded term, and where $\zeta'\ne0$ the function $g$ is smaller than $\exp(-ce^{(3-\kappa)t})$. So
+\begin{equation}\label{quasi}
+\norm{(H-E)\psi_t}_s\le C\,e^{(m_*/2-s)t}\norm{\psi_t}_s .
+\end{equation}
+
+\begin{proof}[Proof of Theorem \ref{Tspec}]
+(a) $w<\frac12$ means $s>\frac32$. We choose $\kappa>0$ with $3+\kappa<2s$. The conditions on $w_j$ and $\Lambda$ say that $s_j<2s$, and $6<2s$ if $\Lambda\ne0$. So $m_*<2s$, and the factor in (\ref{quasi}) tends to $0$. For $t=2,4,6,\dots$ the supports of the $\psi_t$ are disjoint, so $\psi_t/\norm{\psi_t}_s\to0$ weakly. By Weyl's criterion $E$ is in the essential spectrum of every extension.
+
+(b) Now $s=\frac32$, $\Lambda=0$, and we take $\kappa=0$, so $m_*=3=2s>s$. The term $Ee^{sa}/N^2$ tends to $0$, so $K_0$ can be chosen independently of $E$, and for $t\ge t(E)$ (\ref{quasi}) reads $\norm{(H-E)\psi_t}_s\le C'\norm{\psi_t}_s$ with $C'$ independent of $E$. For $t=2j$ the functions $\psi_t$ have disjoint supports, and so have the functions $(H-E)\psi_t$. Therefore $\norm{(\hat H-E)f}_s\le C'\norm f_s$ on a space of infinite dimension. If the spectral subspace of $\hat H$ for the interval $[E-2C',E+2C']$ had a finite dimension, some $f\ne0$ in this space would be orthogonal to it, and $\norm{(\hat H-E)f}_s\ge2C'\norm f_s$. So this subspace has infinite dimension, and the closed interval contains a point of the essential spectrum.
+\end{proof}
+
+\begin{remark}\label{rad}
+(1) For $\kappa>0$ all three radii are large: $x_1,x_2=\frac{3-\kappa}2t+O(1)$ and $x_3=\kappa t+O(1)$. The packet has a shape momentum of the order $N$, and it stays where it is for a clock time of the order $e^{st}/N$, which tends to infinity. A long time means a sharp energy. The packet sits far away from the wall, and this is why the wall does not matter. (2) The method ends at $w=\frac12$. In the channel the zero-point energy and the potential are together of the order $12M(1+e_3)$ with $M^2e_3\approx e^{6a}$, and this is at least of the order $e^{3a}$. (For type IX the leading terms cancel at $e_3=1$. A packet that is squeezed into a strip near $e_3=1$ changes even faster, because it is narrow.) So for $w>\frac12$ every packet of this kind lives for a bounded clock time only, and nothing is known. (3) For the types I, II, VI$_0$, VII$_0$ and the same conditions on $\Lambda$ and $w_j$ the essential spectrum is $\R$ for every $w<1$. There one takes $\bp=-2t+x$ and $\bm$ of order $1$. The curvature potential is $O(e^{-4t})$ with all derivatives, no oscillator is needed, and $m_*=\max(s,s_j)$, or $\max(s,s_j,6)$ if $\Lambda\ne0$, is smaller than $2s$.
+\end{remark}
+
+\section{The clock $\varphi$: proof of Theorem \ref{Tphi}}\label{sec:phi}
+\subsection{General statement}
+Let $y\in\R^n$, $n\ge0$, and
+\begin{equation}\label{hypB}
+\begin{gathered}
+U(a,y)=c_*e^{Ka}+\sum_ie^{k_ia}W_i(y),\quad\text{finite sum},\quad K>0,\ c_*>0,\ 0\le k_i\le K,\\
+W_i\text{ smooth and real},\ W_i\ge-C_i\text{ with }C_i\ge0,\ \text{and }C_i=0\text{ if }k_i=0\text{ or }k_i=K .
+\end{gathered}
+\end{equation}
+\begin{proposition}\label{Bgen}
+Assume {\rm(\ref{hypB})}. Let $\hat\Th$ be any self-adjoint extension of $\Th=p^2-|q|^2-U$ in $L^2(\R\times\R^n)$, and let $h$, $\Hp$, $\Psi_\varphi$ be as in Section \ref{sec:model}.
+\begin{enumerate}\itemsep1pt
+\item[(a)] For compact $I\subset(0,\infty)$ and $a_1\in\R$ there is a constant $C$, independent of the extension, with
+\begin{equation}\label{Bint}
+\int_\R\norm{\one_{\{a\ge a_1\}}\Psi_\varphi}^2d\varphi\le C\norm\psi^2\qquad\text{for }\psi\in\Ran\one_I(\hat\Th).
+\end{equation}
+\item[(b)] The spectrum of $\hat\Th$ in $(0,\infty)$ is purely absolutely continuous.
+\item[(c)] For every $\psi\in\Hp$ and $\eta>0$ we have $P_\varphi\bigl(a\le-(1-\eta)|\varphi|\bigr)\to1$ for $\varphi\to\pm\infty$.
+\end{enumerate}
+\end{proposition}
+\noindent This contains Theorem \ref{Tphi}. For type IX with $\Lambda>0$ we take $K=6$, $c_*=12\Lambda$ and the terms $e^{4a}W$ with $W\ge-9$ and $\mu_je^{s_ja}$. If $\Lambda=0$ and the largest $s_j$ is greater than $4$, then $K$ is this $s_j$ and $c_*=\mu_j$. If all $s_j\le4$ and $\mu_j>9$ for $s_j=4$, we write $e^{4a}W+\mu_je^{4a}=e^{4a}(W+9)+(\mu_j-9)e^{4a}$ and take $K=4$, $c_*=\mu_j-9$.
+
+\emph{The idea.} The equation $\Th u=\lambda u$ is hyperbolic in $a$. What is in one slab of $a$ is controlled by what is in an earlier slab further to the left, with a loss that is only a power of the distance (Lemma \ref{prop}). So it does not matter whether something is trapped in the middle: it is enough to control the far left. There the commutator of \cite{P} has the good sign up to exponentially small terms, and all that sits further to the right enters only through a tail that loses a factor $\frac12$ per step (Section \ref{sec:left}). A geometric gain beats a power. The wall at $a=+\infty$ is not seen by either argument.
+
+We put $\Ut=U+e_0$ with $e_0(a)=\sum_iC_ie^{k_ia}$. Then $\Ut\ge0$ and $\partial_a\Ut\ge0$, and $|a|e_0(a)$ is integrable at $-\infty$, because $k_i>0$ where $C_i>0$. The letter $C$ denotes constants that do not depend on the extension.
+
+\subsection{Approximation on half spaces}
+\begin{lemma}\label{half}
+Assume {\rm(\ref{hypB})}. For $u\in D(\Th^*)$ and $A\in\R$ there are $u_n\in\Cc(\R\times\R^n)$ with $u_n\to u$ and $\Th u_n\to\Th^*u$ in $L^2((-\infty,A)\times\R^n)$.
+\end{lemma}
+\begin{proof}
+For $W_i\ge0$ this is \cite[Lemma 15]{TC}. The energy estimate has to be changed, and we give the whole proof.
+
+\emph{Energy.} Let $z$ be smooth with compact support in $y$ for each $a$, $z=0$ for $a\ge A$, and $z''=\Delta z-Uz-w$, that is, $\Th z=w$. Let $e=\norm{z'}^2+\norm{\nabla z}^2+\int\Ut|z|^2dy$. Then $e'=\int(\partial_a\Ut)|z|^2dy+2\re\ip{z'}{e_0z-w}\ge-2e^{1/2}(\norm w+e_0\norm z)$, and $\norm{z(a)}\le\int_a^A\norm{z'}$. So $Y(a)=\sup_{[a,A]}e^{1/2}$ is at most $\int_a^A\bigl(\norm w+e_0(b)(A-b)Y(b)\bigr)db$, and Gronwall's inequality gives
+\begin{equation}\label{past}
+\begin{gathered}
+e(a)^{1/2}\le C(A)\int_a^A\norm wdb,\qquad\norm{z(a)}\le C(A)(A-a)\int_a^A\norm wdb,\\
+C(A)=\exp\int_{-\infty}^Ae_0(b)(A-b)\,db .
+\end{gathered}
+\end{equation}
+$C(A)$ does not decrease in $A$, and it does not change if a number $\lambda\ge0$ is added to $U$.
+
+(1) Let $g\in L^2(\R\times\R^n)$ vanish for $a>A$, and let $\Th g=w\in L^2$. We claim that $g$ is in the domain of the closure of $\Th$. Take $w_n\in\Cc((-\infty,A)\times\R^n)$ with $w_n\to w$, and let $z_n$ be the smooth solution of $\Th z_n=w_n$ that vanishes near $a=A$. By (\ref{past}) $z_n$ converges on bounded intervals of $a$ to a solution $z$ of $\Th z=w$ with the same bounds and $z=0$ for $a>A$. To see $z=g$, let $f\in\Cc$, let $\eta$ be the smooth solution of $\Th\eta=f$ that vanishes for $a\to-\infty$, and let $\chi(a)=1$ for $a\le A+\frac12$, $\chi=0$ for $a\ge A+1$. Then $\ip{z-g}f=\ip{z-g}{\Th(\chi\eta)}=\ip{\Th(z-g)}{\chi\eta}=0$. So $e(a)^{1/2}\le C(|a|+|A|)^{1/2}\norm w$ for $g$. Let $\chi_R(a)=1$ for $a\ge-R$, $\chi_R=0$ for $a\le-2R$, $|\chi_R^{(j)}|\le CR^{-j}$. Then $\Th(\chi_Rg)=\chi_Rw-2\chi_R'g'-\chi_R''g$, and $\norm{\chi_R'g'}_{L^2}^2\le CR^{-2}\int_{-2R}^{-R}e\,da\le C\norm w^2$ for $R\ge1+|A|$. So $\chi_Rg\to g$ with bounded graph norms. The function $\chi_Rg$ is in the domain of the closure: cut off in $y$, which is possible because $\nabla g\in L^2$ for bounded $a$, and mollify. A graph is also weakly closed, and the claim follows.
+
+(2) Let $S$ be the operator $\Th$ on the restrictions to $\{a<A\}$ of the functions in $\Cc(\R\times\R^n)$. If $S^*v=w$, the extensions of $v$ and $w$ by zero satisfy $\Th v=w$ on $\R\times\R^n$, so $v$ is in the domain of the closure of $\Th$ by (1). For $u\in D(\Th^*)$ therefore $\ip{S^*v}u=\ip v{\Th^*u}$ on the half space, and the restriction of $u$ is in $D(S^{**})$, the domain of the closure of $S$.
+\end{proof}
+
+\subsection{The commutator with an error}
+Let $0<P_0$, let $\sigma=\sigma_1^2\in\Cc(\R)$ be even, nonincreasing in $|p|$, positive exactly in $(-P_0,P_0)$, $\int\sigma=1$, and $F(p)=\mathrm{p.v.}\!\int\sigma(p')\coth\frac{\pi(p-p')}K\,dp'$. The function $F$ is odd, smooth and bounded, $F'$ is a Schwartz function, and $pF(p)\ge c_2\jap p-C_3\sigma(p)$ with $c_2,C_3>0$, $\jap p=(1+p^2)^{1/2}$ \cite[(3.4)]{P}. For bounded self-adjoint $B$ and $u\in D(\Th^*)$ let $q_B[u]=i(\ip{\Th^*u}{Bu}-\ip{Bu}{\Th^*u})$, so $\frac d{ds}\ip{u_s}{Bu_s}=q_B[u_s]$ for $u_s=e^{-is\hat\Th}u$, $u\in D(\hat\Th)$. For $u\in\Cc$ the identity \cite[Lemma 7]{P} says
+\begin{gather*}
+q_F[u]=-2K\bigl(\ip u{\sigma(p)(|q|^2-p^2)u}+\re\ip{\sigma(p)u}{\Th u}\bigr)-\sum_iR_i[u],\\
+R_i[u]=\frac K\pi\int W_i(y)\int\!\!\int\overline{z_i(a)}\,\rho_i(a-a')\,\check s(a-a')\,z_i(a')\,da\,da'\,dy,\qquad z_i=e^{k_ia/2}u,
+\end{gather*}
+with $\rho_i(v)=\sinh\frac{(K-k_i)v}2/\sinh\frac{Kv}2$ and $\check s(v)=\int\sigma(p')e^{ip'v}dp'$. The term $c_*e^{Ka}$ gives nothing. This is an identity on test functions and needs no sign of $W_i$ and no uniqueness. The functions $\rho_i$ and $\check s$ are positive definite. For $0<k_i<K$ let $\tau_i(p)$ be $\frac K\pi$ times the Fourier transform of $\rho_i\check s$, a convolution of $\sigma$ with a positive function that decays exponentially. So $0\le\tau_i(p)\le Ce^{-c|p|}$ with $c>0$. We write $W_i=(W_i+C_i)-C_i$ and obtain
+\begin{equation}\label{comm}
+q_F[u]\le-2K\bigl(\ip u{\sigma(p)(|q|^2-p^2)u}+\re\ip{\sigma(p)u}{\Th u}\bigr)+\sum_iC_i\ip{e^{k_ia/2}u}{\tau_i(p)\,e^{k_ia/2}u}.
+\end{equation}
+
+Let $\vt_0$ be a smooth function with $\vt_0=1$ for $x\le-1$, $\vt_0=0$ for $x\ge1$ and $\vt_0'\le0$, chosen as in \cite[Section 6.2]{TC} such that $(-\vt_0\vt_0')^{1/2}$ is smooth and positive in $(-1,1)$. For $R\ge1$ and $a_0\in\R$ let
+\begin{gather*}
+\vt=\vt_0\bigl(\tfrac{a-a_0}R\bigr),\qquad g=(-2\vt\vt')^{1/2},\qquad b=\vt F(p)\vt,\\
+N(u)^2=\int_{a\le a_0+R}\jap{\operatorname{dist}(a,[a_0-R,a_0+R])}^{-4}\norm{u(a)}^2da .
+\end{gather*}
+\begin{lemma}\label{cut}
+Assume {\rm(\ref{hypB})}, $E\in\R$ and $\eta>0$. For $u\in D(\Th^*)$ let $X=\norm{\sigma_1(p)\vt u}$ and $Y=\norm{\sigma_1(p)\vt(\Th^*-E)u}$. Then
+\begin{equation}\label{cutest}
+\bigl(2K(E-P_0^2)-\eta\bigr)X^2+2c_2\norm{\jap p^{1/2}gu}^2\le-q_b[u]+2KXY+C_\eta R^{-2}N(u)^2+\Err(u),
+\end{equation}
+where $\Err(u)=\sum_iC_i\norm{\tau_i(p)^{1/2}e^{k_ia/2}\vt u}^2$, and $C_\eta$ does not depend on $R\ge1$, $a_0$, $E$.
+\end{lemma}
+\begin{proof}
+For $W_i\ge0$ this is \cite[Lemma 16]{TC}, without $\Err$. The sign of $W_i$ and the closure enter that proof at two points only: in the commutator inequality for the function $\vt u$, where (\ref{comm}) now adds $\Err(u)$, and in the last step, from $\Cc$ to $D(\Th^*)$, where Lemma \ref{half} with $A=a_0+R$ takes the place of \cite[Lemma 15]{TC}. The form $\Err$ is continuous in $L^2(\{a<a_0+R\})$, because $\vt=0$ for $a\ge a_0+R$.
+\end{proof}
+
+\subsection{Averages in time, and the far left}\label{sec:left}
+Fix $E>0$, $P_0$ with $0<P_0^2<E$, and $\delta>0$ with $\delta\le\frac E4$ and $\delta\le\frac18(E-P_0^2)$. Let $\Delta=[E-\delta,E+\delta]$. Let $h_1\ge0$ be a Schwartz function with $h_1\ge1$ on $[-1,1]$ whose Fourier transform is supported in $(-1,1)$, and $h_S(s)=h_1(s/S)$ for $S\ge S_0=4/E$. For $\psi\in\Ran\one_\Delta(\hat\Th)$ let $u_s=e^{-is\hat\Th}\psi$. For a set $B$ of values of $a$ let
+\[
+M_S(B)=\sup\Bigl\{\int_\R h_S(s)^2\norm{\one_Bu_s}^2ds:\ \psi\in\Ran\one_\Delta(\hat\Th),\ \norm\psi=1\Bigr\}\le S\int h_1^2 .
+\]
+We want bounds that do not depend on $S$. Since $\hat\Th\psi$ and $(\hat\Th-E)\psi$ are again in $\Ran\one_\Delta(\hat\Th)$, with norms at most $E+\delta$ and $\delta$, the same average of $\norm{\one_B\hat\Th u_s}^2$ is at most $(E+\delta)^2M_S(B)$, and that of $Y^2$ is at most $\delta^2$ times the supremum of that of $X^2$. Moreover $\int h_S^2q_b[u_s]ds=-\int(h_S^2)'\ip{u_s}{bu_s}ds$ is bounded independently of $S$. We multiply (\ref{cutest}) by $h_S^2$ and integrate. The term $2KXY$ is absorbed for small $\eta$, and
+\begin{equation}\label{avg}
+\int h_S^2\bigl\{\norm{\sigma_1(p)\vt u_s}^2+\norm{\jap p^{1/2}gu_s}^2\bigr\}ds\le C\Bigl(1+R^{-2}\sup_\psi\int h_S^2N(u_s)^2ds+\sup_\psi\int h_S^2\Err(u_s)ds\Bigr)
+\end{equation}
+with $C$ independent of $S$, $R\ge1$, $a_0$ and the extension.
+
+Let $B_S(c)=\sup_{a_0\le c}M_S(|a-a_0|\le R/2)$. Let $k_0>0$ be the smallest $k_i$ with $C_i>0$. If $a_0+R\le-R_1\le0$, then
+\[
+\Err(u)\le C\int_{a\le a_0+R}e^{k_0a}\norm{u(a)}^2da\le Ce^{-k_0R_1}N(u)^2 .
+\]
+The integral $\int h_S^2N(u_s)^2ds$ is at most $CB_S(a_0+R)$, because the region $a\le a_0+R$ is covered by windows of width $R$ with weights whose sum is bounded. Finally $g^2\ge c/R$ for $|a-a_0|\le R/2$. So, if $R_1=R_1(R)$ is so large that $e^{-k_0R_1}\le R^{-2}$, (\ref{avg}) gives
+\[
+B_S(c)\le C_5\bigl(R+R^{-1}B_S(c+R)\bigr)\qquad\text{for }c+R\le-R_1,
+\]
+where $C_5$ does not depend on $R\ge1$ and $S$. Now we fix $R=\max(1,2C_5)$ and $R_1$. With $c_m=-R_1-mR$, $m=0,1,2,\dots$
+\begin{equation}\label{gain}
+B_S(c_m)\le2C_5R+2^{-m}B_S(-R_1).
+\end{equation}
+
+\subsection{Propagation to the right costs only a power}
+\begin{lemma}\label{prop}
+Let $\lambda\ge0$, $a_1\le A_1$, let $f$ and $r$ be in $L^2(\{a<A_1+1\})$ and $(\Th-\lambda)f=r$ there in the sense of distributions. Then
+\[
+\norm{\one_{[A_1,A_1+1]}f}\le C(A_1)\Bigl\{(1+A_1-a_1)\norm{\one_{[a_1-1,a_1]}f}+(1+A_1-a_1)^{3/2}\norm r\Bigr\},
+\]
+where $C(A_1)$ does not decrease in $A_1$ and does not depend on $\lambda$, $f$, $a_1$.
+\end{lemma}
+\begin{proof}
+Let $\phi_0\in\Cc((A_1,A_1+1)\times\R^n)$, and let $\eta$ be the smooth solution of $(\Th-\lambda)\eta=\phi_0$ that vanishes for $a\ge A_1+1$. By (\ref{past}) for $U+\lambda$ we have $\norm{\eta'(a)}\le C\norm{\phi_0}$ and $\norm{\eta(a)}\le C(A_1+1-a)\norm{\phi_0}$. Let $\chi(a)=1$ for $a\ge a_1$ and $\chi=0$ for $a\le a_1-1$. Then $\chi\eta\in\Cc$ and $(\Th-\lambda)(\chi\eta)=\phi_0-2\chi'\eta'-\chi''\eta$. So $\ip f{\phi_0}=\ip r{\chi\eta}+\ip f{2\chi'\eta'+\chi''\eta}$. We estimate both terms and take the supremum over $\phi_0$.
+\end{proof}
+
+This is applied to the Fourier transform of $h_S(s)u_s$ in $s$. The function $\mathcal W(s)=h_S(s)u_s$ satisfies $(\hat\Th-i\partial_s)\mathcal W=-ih_S'(s)u_s$, and the norm of the right-hand side in $L^2(ds;L^2)$ is $CS^{-1/2}$. The Fourier transform of $\mathcal W$ at $\lambda$ is supported in $\lambda\in\Delta+[-\frac1S,\frac1S]\subset[\frac E2,2E]$, lies in $D(\hat\Th)$, and satisfies the equation of Lemma \ref{prop} for almost every $\lambda$. We square, integrate over $\lambda$ and use Plancherel's theorem:
+\begin{equation}\label{power}
+M_S([A_1,A_1+1])\le C(A_1)(1+A_1-a_1)^3\bigl(M_S([a_1-1,a_1])+1\bigr)\qquad(a_1\le A_1).
+\end{equation}
+
+\emph{The two together.} A window $|a-a_0|\le R/2$ with $c_m\le a_0\le-R_1$ is covered by at most $R+2$ unit intervals. We use (\ref{power}) with $a_1=c_m-\frac R2$. The interval $[a_1-1,a_1]$ lies in one of the windows of $B_S(c_m)$, and the windows with $a_0<c_m$ belong to $B_S(c_m)$ themselves. With (\ref{gain})
+\[
+B_S(-R_1)\le C_R(1+m)^3\bigl(B_S(c_m)+1\bigr)\le C_R(1+m)^3\bigl(2C_5R+1+2^{-m}B_S(-R_1)\bigr).
+\]
+$B_S(-R_1)$ is finite. We choose $m$ with $C_R(1+m)^32^{-m}\le\frac12$ and get $B_S(-R_1)\le C$, uniformly in $S$. By (\ref{power}) again
+\begin{equation}\label{middle}
+M_S([A_1,A_1+1])\le C(A_1)\qquad\text{for every }A_1\in\R,\text{ uniformly in }S,
+\end{equation}
+and for $A_1\le-R_1$ the constant does not depend on $A_1$. In words: if a state stayed for a long time in the middle, near Einstein's static universe or anywhere else, it would have a tail on the far left that is not smaller than a power of the distance, whereas the commutator makes this tail exponentially small in comparison with the time spent in the middle.
+
+\subsection{The time spent at large volumes}
+\begin{lemma}\label{smallp}
+Let $a_2\in\R$, $k>0$, and let $\mathcal U$ be a smooth function with $\mathcal U\ge c_1e^{ka}$ and $|\partial_a\mathcal U|+|\partial_a^2\mathcal U|\le C\,\mathcal U$ for $a\ge a_2$, $c_1>0$. Let $v\in\Cc((-2,2))$, $v_j(a)=v(a-j)$, $\zeta_1\in\Cc((-2,2))$, $0\le\zeta_1\le1$, $\zeta_1=1$ on $[-1,1]$, $j-2\ge a_2$ and $P\ge1$. For $u\in\Cc$ and $\Th_{\mathcal U}=p^2-|q|^2-\mathcal U$
+\[
+\norm{\zeta_1(p/P)v_ju}^2\le CP^2e^{-kj}\,\norm{\one_{\{|a-j|\le2\}}u}\,\bigl(\norm{\one_{\{|a-j|\le2\}}u}+\norm{\one_{\{|a-j|\le2\}}\Th_{\mathcal U}u}\bigr).
+\]
+$C$ is the same for all $v$ in a bounded set of $C^2$ and depends on $\mathcal U$ only through the constants above.
+\end{lemma}
+\begin{proof}
+The operator $L(a)=|q|^2+\mathcal U(a,\cdot)$ is self-adjoint in $L^2(\R^n)$, and $L(a)\ge c_1e^{ka}$. As $L^{-1/2}(\partial_a^i\mathcal U)L^{-1/2}$ is bounded for $i=1,2$, $L(a)^{-1}$ is twice differentiable in norm with $\norm{\partial_a^iL^{-1}}\le Ce^{-ka}$, $i=0,1,2$. Let $f=\zeta_1(p/P)^2v_ju$ and $G=v_jL(a)^{-1}f$. Then $\ip G{\Th_{\mathcal U}u}=\ip{p^2G}u-\ip G{Lu}$ and
+\[
+\ip G{Lu}=\int v_j\ip{L^{-1}f}{Lu}da=\ip f{v_ju}=\norm{\zeta_1(p/P)v_ju}^2 .
+\]
+Since $\norm{p^if}\le(2P)^i\norm{v_ju}$, we have $\norm G+\norm{p^2G}\le CP^2e^{-kj}\norm{v_ju}$.
+\end{proof}
+\noindent No commutator of $\mathcal U$ with a function of $p$ occurs. So it does no harm that $\mathcal U$ can be much larger than $e^{ka}$ for large $|y|$.
+
+For $U$ of (\ref{hypB}) and large $a_2$ the lemma applies with $\mathcal U=U$ and $k=K$: we have $\sum e^{k_ia}|W_i|\le\sum e^{k_ia}(W_i+2C_i)$, and $e_0$ is small compared with $e^{Ka}$. By Lemma \ref{half} it holds for $u\in D(\Th^*)$. Let $D_l(u)^2=\norm{\one_{\{|a-l|\le2\}}u}^2+\norm{\one_{\{|a-l|\le2\}}\Th^*u}^2$ for integers $l$.
+
+\emph{The error at large volumes.} We use (\ref{avg}) with $R=4$ and $a_0=j$, for any integer $j$. Let $\sum_lv(a-l)=1$ be a partition of unity with $v\in\Cc((-2,2))$, and $e^{k_ia/2}\vt u=\sum_{l\le j+6}x_l$ with $x_l=v(a-l)e^{k_ia/2}\vt u$, where $0<k_i<K$. For $l-2<a_2$ we have $\norm{\tau_i^{1/2}x_l}\le Ce^{k_il/2}\norm{\one_{\{|a-l|\le2\}}u}$. For $l-2\ge a_2$ $x_l$ is $e^{k_il/2}$ times a function as in Lemma \ref{smallp} times $u$. We have $\tau_i\le\sum_{m\ge0}t_m\one_{\{|p|\le2^m\}}$ with $\sum t_m4^m<\infty$, so Lemma \ref{smallp} with $P=2^m$ gives $\norm{\tau_i^{1/2}x_l}\le Ce^{-(K-k_i)l/2}D_l(u)$. Hence there is a $\mu>0$ with
+\begin{equation}\label{errsum}
+\Err(u)\le C\sum_{l\in\mathbb Z}e^{-\mu|l|}D_l(u)^2,\qquad C\text{ independent of }j .
+\end{equation}
+Only bounds of $\vt$ and its derivatives were used.
+
+\emph{The sum.} Let $m_l=M_S(|a-l|\le1)$ and $m_\infty=\sup_lm_l<\infty$. By (\ref{avg}) and (\ref{errsum}) $\int h_S^2\norm{\jap p^{1/2}gu_s}^2ds\le C(1+m_\infty)$, with $C$ independent of $j$, and $g\ge c$ for $|a-j|\le2$. We take $v=1$ on $[-1,1]$ and $P=e^{Kj/4}$ in Lemma \ref{smallp}:
+\[
+\norm{\one_{\{|a-j|\le1\}}u}^2\le2\norm{\zeta_1(p/P)v_ju}^2+\tfrac2P\norm{|p|^{1/2}v_ju}^2\le Ce^{-Kj/2}D_j(u)^2+Ce^{-Kj/4}\norm{\jap p^{1/2}gu}^2 .
+\]
+So $m_j\le Ce^{-Kj/4}(1+m_\infty)$ for $j\ge a_2+2$. For $j\le J_0$ (\ref{middle}) gives $m_j\le C(J_0)$. Together $m_\infty\le C(J_0)+Ce^{-KJ_0/4}(1+m_\infty)$ with a constant $C$ in the second term that does not depend on $J_0$. For a large $J_0$ we get $m_\infty\le C$, uniformly in $S$, and then $\sum_{j\ge j_1}m_j\le C(j_1)$. Since $h_S\ge1$ on $[-S,S]$, the limit $S\to\infty$ gives for all $a_1$
+\begin{equation}\label{stime}
+\int_\R\norm{\one_{\{a\ge a_1\}}e^{-is\hat\Th}\psi}^2ds\le C\norm\psi^2,\qquad\sup_{l\in\mathbb Z}\int_\R\norm{\one_{\{|a-l|\le1\}}e^{-is\hat\Th}\psi}^2ds\le C\norm\psi^2
+\end{equation}
+for $\psi\in\Ran\one_\Delta(\hat\Th)$.
+
+\subsection{End of the proof}
+\begin{proof}[Proof of Proposition \ref{Bgen} (a), (b)]
+A compact set $I\subset(0,\infty)$ is covered by finitely many intervals $\Delta$. By \cite[Lemma 11]{P}, a change of variables that holds for every self-adjoint operator, (\ref{stime}) implies the same bounds for $e^{-i\varphi h}$ and $d\varphi$, up to the factor $2(\sup I)^{1/2}$. This is (\ref{Bint}). The proof of that lemma also shows that the measures $\ip{\one_{\{a\ge a_1\}}\chi}{dE_\lambda\psi}$ are absolutely continuous for all $\chi\in L^2$ and $\psi\in\Ran\one_I(\hat\Th)$, where $E_\lambda$ is the spectral family of $\hat\Th$. The vectors $\one_{\{a\ge a_1\}}\chi$ are dense. This is (b).
+
+The function $\varphi\mapsto\norm{\one_{\{a\ge a_1\}}\Psi_\varphi}^2$ is integrable and has a bounded derivative for these $\psi$, so it tends to $0$ for $\varphi\to\pm\infty$. These $\psi$ are dense in $\Hp$, and $P_\varphi(B)^{1/2}$ is a seminorm that is at most $\norm\psi$. So
+\begin{equation}\label{Blim}
+P_\varphi(a\ge a_1)\to0\qquad\text{for }\varphi\to\pm\infty,\text{ every }a_1\text{ and every }\psi\in\Hp .
+\end{equation}
+This is a part of (c).
+\end{proof}
+
+\begin{proof}[Proof of Proposition \ref{Bgen} (c)]
+For $W_i\ge0$ the statement $P_\varphi(|a|\le(1-\eta)|\varphi|)\to0$ is \cite[Proposition 17 (d)]{TC}. We go through that proof. Let $\varphi\ge1$, and let $\vt=\vt_0(a/\varphi)$ with $\vt_0'$ supported in $|x|\le1-\frac\eta2$, $P_0=E^{1/2}(1-\frac\eta8)$, and $\Delta$ as in Section \ref{sec:left}. The proof integrates the inequality of Lemma \ref{cut}, with $R=\varphi$ and $a_0=0$, for $u=e^{-th}\Psi_\varphi$ over $\varphi\ge1$ and over $t\ge0$. Here the term $\Err(u)$ is added. By (\ref{errsum}), whose constant is the same for all $\varphi\ge1$, and by (\ref{stime}) with \cite[Lemma 11]{P}, applied to $e^{-th}\psi$ and $\hat\Th e^{-th}\psi$,
+\[
+\int_0^\infty\!\!\int_1^\infty\Err(e^{-th}\Psi_\varphi)\,d\varphi\,dt\le C\sum_le^{-\mu|l|}\int_0^\infty\norm{e^{-th}\psi}^2dt\le C\norm\psi^2,
+\]
+since $h\ge(E-\delta)^{1/2}$ on $\Ran\one_\Delta(\hat\Th)$. So $\Err$ is an integrable error like the others. The proof uses three more facts. First, $\norm{\jap p^{1/2}gu}\le C(\norm u+\norm{\Th^*u})$ for $R=1$ with $C$ independent of $a_0$; this follows from (\ref{cutest}) with $E=0$ and (\ref{errsum}). Secondly, $\int\norm{\sigma_1(p)\Psi_\varphi}^2d\varphi\le C\norm\psi^2$; this follows from (\ref{avg}) for fixed $R$ and $a_0\to\infty$ by Fatou's lemma, because the right-hand side is bounded uniformly in $a_0$ by (\ref{errsum}) and (\ref{stime}). Thirdly, both are needed for the present $P_0$, and Section \ref{sec:left} allows every $P_0$ with $P_0^2<E$. The formula for the derivative of $\ip{\Psi_\varphi}{b\Psi_\varphi}$ \cite[(4.5)]{P} is functional calculus of one self-adjoint operator. For $\varphi\to-\infty$ one applies the result to the complex conjugate of $\hat\Th$, which is another extension of $\Th$. So $P_\varphi(|a|\le(1-\eta)|\varphi|)\to0$, and with (\ref{Blim}) $P_\varphi(a\le-(1-\eta)|\varphi|)\to1$.
+\end{proof}
+
+\begin{remark}
+That there is no eigenvalue $\lambda>0$ can be seen directly, for every extension. Let $\hat\Th u=\lambda u$. In (\ref{cutest}) with $E=\lambda$ we have $q_b[u]=0$ and $Y=0$, and the argument of Section \ref{sec:left} gives $\norm{\one_{\{|a-c_m|\le R/2\}}u}^2\le C2^{-m}$. Lemma \ref{prop} with $r=0$ gives $\norm{\one_{[A_1,A_1+1]}u}\le C(1+m)\norm{\one_{\{|a-c_m|\le R/2\}}u}\to0$ for every $A_1$. So $u=0$. For $\lambda<0$ there are eigenvalues for some walls, already in the isotropic model; these states do not belong to $\Hp$.
+\end{remark}
+
+\section{Late times with the clock $T$: proof of Theorem \ref{Tlate}}\label{sec:late}
+\subsection{General statement}
+Let $y\in\R^n$ and
+\begin{equation}\label{hypC}
+\begin{gathered}
+U(a,y)=\sum_ie^{k_ia}W_i(y),\quad\text{finite sum},\quad k_i\ge0,\quad W_i\text{ smooth and real},\\
+W_i\ge-C_i\text{ with }C_i\ge0,\ \text{and }C_i=0\text{ if }k_i\ge s .
+\end{gathered}
+\end{equation}
+Suppose that there is a vector $c\in\R^n$, $|c|<1$, such that with $Z=\partial_a+c\cdot\nabla_y$
+\begin{equation}\label{hypZ}
+Z\bigl(e^{k_ia}(W_i+C_i)\bigr)\le s\,e^{k_ia}(W_i+C_i)\qquad\text{for all }i .
+\end{equation}
+\begin{proposition}\label{Cgen}
+Assume {\rm(\ref{hypC})} and {\rm(\ref{hypZ})}, and let $\hat H$ be any self-adjoint extension of $H=e^{-sa}(p^2-|q|^2-U)$ on $\Cc(\R\times\R^n)$ in $L^2_s$. For compact $I\subset(0,\infty)$ and $a_0\in\R$ there is a constant $C$, independent of the extension, with
+\[
+\int_\R\norm{\one_{\{|a-a_0|\le1\}}\Psi_T}^2_{L^2(da\,dy)}\,dT\le C\norm\psi_s^2\qquad\text{for }\psi\in\Ran\one_I(\hat H).
+\]
+The spectrum of $\hat H$ in $(0,\infty)$ is purely absolutely continuous, and $P_T(\eps\le V\le V_0)\to0$ for $T\to\pm\infty$, for all $0<\eps<V_0$ and all $\psi\in\Ran\one_{(0,\infty)}(\hat H)$.
+\end{proposition}
+
+\begin{proof}[Proof of Theorem \ref{Tlate} from Proposition \ref{Cgen}]
+\emph{The conditions.} The ordering constant is the term with $k=0$, $W=-\nu^2$, $C=\nu^2$, where $W+C=0$. A fluid with $w<w_j<1$ has $0<s_j<s$; its term satisfies (\ref{hypZ}) for every $c$, with $C=0$ or, if $\mu_j<0$, with $W+C=0$. The curvature potential is the term with $k=4$. For type VIII with $w\le-\frac13$ we have $W\ge0$ and $4\le s$, and $c=0$ is good. For type IX with $w<-\frac13$ we take $C=9$ and $c=0$; here $4<s$. For type IX with $w=-\frac13$ we have $s=4$ and
+\[
+H=9+e^{-4a}\Bigl(p^2-|q|^2-e^{4a}(W+9)-\sum_j\mu_je^{s_ja}+\nu^2\Bigr),
+\]
+so the proposition applies to $\hat H-9$. For the types I, II, VI$_0$, VII$_0$ formula (\ref{pots}) gives $P=e^{4(a+\bp)}W_0(\bm)$ with $W_0\ge0$. Let $c$ be the vector with the only component $-(1-\gamma)$, in the direction of $\bp$, where $\gamma=\min(\frac s4,\frac12)$. Then $ZP=4\gamma P\le sP$, for every $s>0$. For $w=-1$ a cosmological constant adds $-12\Lambda$ to $H$.
+
+\emph{The end.} For $\psi\in\Ran\one_{(0,\infty)}(\hat H)$ and every $\eps>0$
+\[
+\limsup_{T\to\pm\infty}P_T(V\le V_0)\le\sup_TP_T(V\le\eps).
+\]
+The right-hand side tends to $0$ for $\eps\to0$, by Theorem \ref{Tsmall} for the types VIII and IX and by \cite[Proposition 9 (a)]{TC} for the others.
+\end{proof}
+
+\noindent The proof of Proposition \ref{Cgen} is a mirror image of Section \ref{sec:phi}. The gain is now at large volume, the propagation goes to the left, and $\tanh$ takes the place of $\coth$. We put $\Ut=U+e_0$, $e_0=\sum_iC_ie^{k_ia}$, and fix $K'>\max(s,k_1,k_2,\dots)$ and $T_0(p)=\tanh(\pi p/K')$.
+
+\subsection{An exact positive commutator}
+\begin{lemma}\label{tanh}
+Let $U$ be as in {\rm(\ref{hypC})}, $q_{T_0}[v]=i(\ip{\Th v}{T_0v}-\ip{T_0v}{\Th v})$ and $z_i=e^{k_ia/2}v$. For $v\in\Cc$
+\begin{equation}\label{tanhid}
+q_{T_0}[v]=\frac{K'}\pi\sum_i\int W_i(y)\int\!\!\int\overline{z_i(a)}\,\rho_i(a-a')\,z_i(a')\,da\,da'\,dy,\qquad\rho_i(x)=\frac{\sinh(k_ix/2)}{\sinh(K'x/2)} ,
+\end{equation}
+and $\rho_i$ is positive definite, with a Fourier transform that decays exponentially ($\rho_i=0$ if $k_i=0$).
+\end{lemma}
+\begin{proof}
+Since $\int_0^\infty\sin(px)\tanh(\pi p/K')dp=\frac{K'}2/\sinh\frac{K'x}2$, the operator $T_0$ has the kernel $iK'/\bigl(2\pi\sinh\frac{K'(a-a')}2\bigr)$. It commutes with $p^2$ and $|q|^2$. So $q_{T_0}[v]$ has the kernel $\frac{K'}{2\pi}(U(a)-U(a'))/\sinh\frac{K'(a-a')}2$, and $e^{ka}-e^{ka'}=2e^{k(a+a')/2}\sinh\frac{k(a-a')}2$. For $0<\alpha<\alpha'$ the Fourier transform of $\sinh\alpha x/\sinh\alpha'x$ is positive and decays exponentially \cite[proof of Lemma 7]{P}.
+\end{proof}
+\noindent The classical counterpart is $p'=\partial_aU\ge0$: in a curved universe with $W\ge0$ the momentum of the expansion never falls.
+
+\subsection{There is no wall at infinite volume}
+\begin{lemma}\label{halfr}
+For $f\in D(H^*)$ and $A\in\R$ there are $f_n\in\Cc(\R\times\R^n)$ with $f_n\to f$ and $Hf_n\to H^*f$ in $L^2_s(\{a>A\})$.
+\end{lemma}
+\begin{proof}
+This is the proof of Lemma \ref{half}, reflected. The step to check is (1): let $g\in L^2_s$ vanish for $a<A$, and let $Hg=w\in L^2_s$. As there, $g$ is the solution of $\Th g=e^{sa}w$ that vanishes for $a<A$, and the limit of smooth solutions in the energy norm on bounded intervals of $a$. Let
+\[
+E_Z=\int\Bigl\{\tfrac12|Zg|^2+\tfrac12\bigl(|\nabla g|^2-|c\cdot\nabla g|^2\bigr)+\tfrac12\Ut|g|^2\Bigr\}dy\ \ge\ \tfrac{1-|c|}2\bigl(\norm{g'}^2+\norm{\nabla g}^2\bigr)+\tfrac12\int\Ut|g|^2dy .
+\]
+Since $g''=\Delta g-\Ut g+e_0g-e^{sa}w$ and $c$ is constant, (\ref{Eprime}) becomes $E_Z'=\frac12\int(Z\Ut)|g|^2dy+\re\ip{e_0g-e^{sa}w}{Zg}$. By (\ref{hypZ}) $Z\Ut\le s\Ut$, so
+\[
+(e^{-sa/2}E_Z^{1/2})'\le e^{sa/2}\norm{w(a)}+e_0e^{-sa/2}\norm{g(a)} .
+\]
+As $e_0\le Ce^{sa}$ for $a\ge A$, both terms on the right are in $L^2(da)$. This gives $E_Z(a)\le C(1+a-A)e^{sa}(\norm w_s+\norm g_s)^2$. Let $\chi_R(a)=1$ for $a\le R$, $\chi_R=0$ for $a\ge2R$. Then
+\[
+\norm{[H,\chi_R]g}_s^2\le C\int e^{-sa}\bigl(|\chi_R'|^2\norm{g'}^2+|\chi_R''|^2\norm g^2\bigr)da\le CR^{-2}\int_R^{2R}(1+a-A)\,da+C\norm g_s^2
+\]
+is bounded for $R\to\infty$, and $\chi_Rg\to g$ with bounded graph norms. The rest is as in Lemma \ref{half}.
+\end{proof}
+
+\subsection{A gain that grows at large volume}
+Fix $E>0$, $\Delta=[E-\delta,E+\delta]$ with $0<\delta\le\frac E4$, and $h_S$ as in Section \ref{sec:left}. For $\psi\in\Ran\one_\Delta(\hat H)$, $\norm\psi_s=1$, let $u_\lambda$ be the Fourier transform of $h_S(T)\Psi_T$ in $T$ at the point $\lambda$. It vanishes for $\lambda\notin[\frac E2,2E]$, lies in $D(\hat H)$, and as in Section \ref{sec:phi}
+\[
+(\hat H-\lambda)u_\lambda=r_\lambda,\qquad\int\norm{r_\lambda}_s^2d\lambda\le\frac CS,\qquad\int\norm{u_\lambda}_s^2d\lambda\le CS .
+\]
+So $\Th_\lambda u_\lambda=e^{sa}r_\lambda$ with $\Th_\lambda=\Th-\lambda e^{sa}$. With norms in $L^2(da\,dy)$ let
+\[
+M_l=\sup_\psi\int\norm{\one_{\{|a-l|\le1\}}u_\lambda}^2d\lambda\le Ce^{-sl}S,\qquad M^{(j)}=\sup_{l\ge j}M_l<\infty .
+\]
+
+\emph{The cut.} Let $\vt$ be smooth, $\vt=0$ for $a\le j-4$, $\vt=1$ for $a\ge j+4$, the reflection of the function of Section \ref{sec:phi} with $R=4$, and $g=(2\vt\vt')^{1/2}$, $b=\vt T_0(p)\vt$. For $u\in\Cc$ let $q^\lambda_b[u]=i(\ip{\Th_\lambda u}{bu}-\ip{bu}{\Th_\lambda u})$. As in the proof of \cite[Lemma 16]{TC} (the term called $r_2$ there)
+\[
+q_b^\lambda[u]=q^\lambda_{T_0}[\vt u]+2\ip{gu}{pT_0(p)gu}+O(N_j(u)^2),\quad N_j(u)^2=\int_{a\ge j-4}\jap{\operatorname{dist}(a,[j-4,j+4])}^{-4}\norm{u(a)}^2da .
+\]
+Lemma \ref{tanh} holds for $\Th_\lambda$ with the further term $\lambda e^{sa}$, $\lambda>0$. So $q^\lambda_{T_0}[\vt u]\ge-\Err(u)$ with $\Err(u)=\sum C_i\norm{\tau_i(p)^{1/2}e^{k_ia/2}\vt u}^2$, where the sum is over the $i$ with $0<k_i<s$ and $0\le\tau_i(p)\le Ce^{-c|p|}$. With $\zeta_1$ as in Lemma \ref{smallp} $pT_0(p)\ge c_3\jap p-C\zeta_1(p)^2$. Hence
+\begin{equation}\label{cutr}
+c_3\norm{\jap p^{1/2}gu}^2\le q_b^\lambda[u]+C\bigl(\norm{\zeta_1(p)gu}^2+N_j(u)^2+\Err(u)\bigr).
+\end{equation}
+The operator $e^{sa/2}T_0(p)e^{-sa/2}=T_0(p+\frac{is}2)$ is bounded, because $T_0$ is analytic and bounded for $|\im p|\le\frac s2<\frac{K'}2$. So $b$ is bounded in $L^2_s$, uniformly in $j$, and $q_b^\lambda[u]=i(\ip{(H-\lambda)u}{bu}_s-\ip{bu}{(H-\lambda)u}_s)$. By Lemma \ref{halfr} (\ref{cutr}) holds for $u\in D(H^*)$, and by Cauchy's inequality $\int|q_b^\lambda[u_\lambda]|d\lambda\le C\int\norm{r_\lambda}_s\norm{u_\lambda}_sd\lambda\le C$.
+
+\emph{Small momenta.} Let $a_2$ be large. For $a\ge a_2$ and $\lambda\in[\frac E2,2E]$ the function $\mathcal U=U+\lambda e^{sa}$ satisfies the conditions of Lemma \ref{smallp} with $k=s$ and constants that do not depend on $\lambda$, because $e_0$ is small compared with $e^{sa}$. As $\norm{\one_{\{|a-j|\le2\}}\Th_\lambda u_\lambda}\le Ce^{sj/2}\norm{r_\lambda}_s$, we get with Lemma \ref{halfr}, for $j-2\ge a_2$ and with $\mathcal M=3M^{(j-2)}$
+\[
+\int\norm{\zeta_1(p/P)v_ju_\lambda}^2d\lambda\le CP^2e^{-sj}\bigl(\mathcal M+\mathcal M^{1/2}e^{sj/2}S^{-1/2}\bigr)\le CP^2e^{-sj}(\mathcal M+1).
+\]
+In the last step we used $\mathcal M\le Ce^{-sj}S$. As in (\ref{errsum}), with $k_i<s$, this gives $\int\Err(u_\lambda)d\lambda\le C(1+M^{(j-6)})$ for large $j$, and the other two errors in (\ref{cutr}) have the same bound. So $\int\norm{\jap p^{1/2}gu_\lambda}^2d\lambda\le C(1+M^{(j-6)})$. With $P=e^{sj/4}$ we obtain as in Section \ref{sec:phi}
+\[
+M^{(j)}\le Ce^{-sj/4}(1+M^{(j-6)})\qquad\text{for }j\ge j_3 .
+\]
+Take $J_0\ge j_3$ with $Ce^{-sJ_0/4}\le\frac12$. Then for $m=0,1,2,\dots$
+\begin{equation}\label{gainr}
+M^{(J_0+6m)}\le1+2^{-m}e^{-3sm(m+1)/4}M^{(J_0)} .
+\end{equation}
+
+\subsection{Propagation to the left, and the end of the proof}
+\begin{lemma}\label{propr}
+Let $\lambda\in[\frac E2,2E]$, $A_1\le a_1$, and let $(\Th-\lambda e^{sa})f=e^{sa}r$ with $f,r\in L^2_s$. Then
+\[
+\norm{\one_{[A_1-1,A_1]}f}\le C(A_1)e^{sa_1/2}\bigl(\norm{\one_{[a_1,a_1+1]}f}+\norm r_s\bigr),
+\]
+and $C(A_1)$ is bounded for $A_1\ge J_0$.
+\end{lemma}
+\begin{proof}
+Let $\phi_0\in\Cc((A_1-1,A_1)\times\R^n)$, and let $\eta$ be the smooth solution of $(\Th-\lambda e^{sa})\eta=\phi_0$ that vanishes for $a\le A_1-1$. We use the energy $E_Z$ of Lemma \ref{halfr} with the potential $\mathcal U=U+\lambda e^{sa}$ in place of $\Ut$. By (\ref{hypZ}) we have for $a\ge a_2$
+\[
+Z\,\mathcal U=Z\Ut-\sum_ik_iC_ie^{k_ia}+s\lambda e^{sa}\le s\,(\mathcal U+e_0)\le(s+Ce^{-\mu a})\,\mathcal U,\qquad\mu>0,
+\]
+because $\mathcal U\ge\frac\lambda2e^{sa}$ and $k_i<s$ where $C_i>0$. So $E_Z(a)^{1/2}\le Ce^{s(a-A_1)/2}\norm{\phi_0}$ for $a\ge A_1$, if $A_1-1\ge a_2$. This gives $\norm{\eta'(a)}\le Ce^{s(a-A_1)/2}\norm{\phi_0}$ and $\norm{\eta(a)}\le(\frac\lambda4e^{sa})^{-1/2}E_Z^{1/2}\le Ce^{-sA_1/2}\norm{\phi_0}$. For smaller $A_1$ one uses in addition the energy with $\Ut+\lambda e^{sa}$ on the bounded interval up to $a_2$, and the constants depend on $A_1$. Let $\chi(a)=1$ for $a\le a_1$ and $\chi=0$ for $a\ge a_1+1$. Then $\ip f{\phi_0}=\ip{e^{sa}r}{\chi\eta}+\ip f{2\chi'\eta'+\chi''\eta}$, and both terms are estimated as in Lemma \ref{prop}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition \ref{Cgen}]
+We apply Lemma \ref{propr} with $a_1=J_0+6m+1$ to all windows between $J_0$ and $J_0+6m$. With (\ref{gainr})
+\[
+M^{(J_0)}\le C_0e^{s(J_0+6m+2)}\bigl(C+2^{-m}e^{-3sm(m+1)/4}M^{(J_0)}\bigr).
+\]
+For large $m$ the coefficient of $M^{(J_0)}$ on the right is at most $\frac12$. So $M^{(J_0)}\le C$, uniformly in $S$. By Lemma \ref{propr} $M_l\le C(l)$ for every integer $l$, uniformly in $S$. By Plancherel's theorem and with $S\to\infty$ this is the integral bound of the proposition for $\psi\in\Ran\one_\Delta(\hat H)$. A compact $I$ is covered by finitely many $\Delta$. The integrand has a bounded derivative, because $\hat H$ is bounded on $\Ran\one_I(\hat H)$, so it tends to $0$ for $T\to\pm\infty$. By density and the seminorm argument $P_T(\eps\le V\le V_0)\to0$ for all $\psi\in\Ran\one_{(0,\infty)}(\hat H)$. The measures $\ip{\one_{\{|a-a_0|\le1\}}\chi}{dE_\lambda\psi}_s$, with the spectral family $E_\lambda$ of $\hat H$, have square integrable Fourier transforms, so they are absolutely continuous, and the vectors $\one_{\{|a-a_0|\le1\}}\chi$ span a dense set.
+\end{proof}
+
+\section{What is open}\label{sec:open}
+\begin{enumerate}\itemsep1pt
+\item[(1)] \emph{Late times for type VIII with $w>-\frac13$ and $p_T>0$.} Lemma \ref{halfr} uses a constant field along which the potential grows at most like $e^{sa}$. For type VIII such a field exists only for $s\ge4$.
+\item[(2)] \emph{Type IX with dust or radiation.} Where does the volume go for $T\to\pm\infty$, for example for walls that conserve the momentum of the shape? What is the nature of the spectrum, which fills the whole line?
+\item[(3)] \emph{Energies for $\frac12\le w<1$} in the types VIII and IX: does the spectrum depend on the wall?
+\item[(4)] \emph{The time in Theorem \ref{Tphi}.} How does the largest possible constant in (c) grow for $\Lambda\to0$ and for $p_\varphi\to0$?
+\item[(5)] \emph{Curvature potentials without a lower bound:} Kantowski--Sachs and products with round spheres with $\Lambda>0$. There $L(a)$ in Lemma \ref{smallp} is not positive.
+\item[(6)] \emph{The factor in {\rm(\ref{rate})}.} Can $e^{C|\log\eps|^{3/5}}$ be replaced by a power of $|\log\eps|$? For the Laplace--Beltrami ordering with a scalar field $\nu=\frac s2$, and walls that mix the values of $p_\varphi$ are not covered.
+\item[(7)] \emph{Chaos.} Is there a trace of the irregular reflections of the classical shape in these evolutions? Our proofs do not see it.
+\end{enumerate}
+
+\section*{Program and assistance}
+The proofs are by hand and do not use a computer. The program \texttt{programs/checks.py} at \url{https://github.com/arhancanli/quantavane-mixmaster-two-clocks} (Python with numpy) tests formulas of the proofs in floating-point arithmetic, with controls that have to fail. It samples Lemma \ref{inward} near walls, corners and channels for both types and three values of $\dc$, at the largest admissible $a$ and at ten times this value; a field that points outwards, no field and a field of half the speed violate the inequality. It compares both sides of the commutator identity behind (\ref{comm}) for potentials $12\Lambda e^{6a}+We^{4a}$ of one variable, and of (\ref{tanhid}). It applies the operator of type VIII and IX, with the potential in its first form (\ref{pots}), to the packets of Section \ref{sec:spec} and finds the exponents $m_*/2-s$ to within $0.01$ for dust, radiation, $w=\frac5{12}$ and $w=\frac12$; without the zero-point energy or without the third radius the error does not fall. For the closed isotropic universe with $\Lambda>0$ it computes the longest mean time at large volume over all walls (the numbers after Theorem \ref{Tphi}), by two methods. These numbers are illustrations and not a part of the proofs. The theorems themselves, with two shape variables and general walls, are not tested numerically.
+
+AI tools were used for assistance in all parts of this work: finding and writing the proofs, the program, the literature search, the internal checks and the text. The author takes responsibility for the content. This is a preprint. It has not been peer reviewed, and nobody outside the project has checked it. The proofs have not been formalized in a proof assistant. Section \ref{sec:phi} and Section \ref{sec:late} use lemmas of \cite{TC} and \cite{P}, which are preprints as well. Theorems \ref{Tsmall} and \ref{Tspec} do not.
+
+\begin{thebibliography}{99}\setlength{\itemsep}{1pt}\small
+\bibitem{BK} V.~A.~Belinskii, I.~M.~Khalatnikov, Effect of scalar and vector fields on the nature of the cosmological singularity, Sov.\ Phys.\ JETP 36 (1973) 591.
+\bibitem{BKL} V.~A.~Belinskii, I.~M.~Khalatnikov, E.~M.~Lifshitz, Oscillatory approach to a singular point in the relativistic cosmology, Adv.\ Phys.\ 19 (1970) 525--573.
+\bibitem{BCGMs} H.~Bergeron, E.~Czuchry, J.-P.~Gazeau, P.~Ma{\l}kiewicz, Spectral properties of the quantum Mixmaster universe, Phys.\ Rev.\ D 96 (2017) 043521, arXiv:1703.08462.
+\bibitem{BCGM1} H.~Bergeron, E.~Czuchry, J.-P.~Gazeau, P.~Ma{\l}kiewicz, W.~Piechocki, Smooth quantum dynamics of the mixmaster universe, Phys.\ Rev.\ D 92 (2015) 061302, arXiv:1501.02174.
+\bibitem{BCGM2} H.~Bergeron, E.~Czuchry, J.-P.~Gazeau, P.~Ma{\l}kiewicz, W.~Piechocki, Singularity avoidance in a quantum model of the Mixmaster universe, Phys.\ Rev.\ D 92 (2015) 124018, arXiv:1501.07871.
+\bibitem{BCMG} H.~Bergeron, J.~de Cabo Martin, J.-P.~Gazeau, P.~Ma{\l}kiewicz, Can a quantum mixmaster universe undergo a spontaneous inflationary phase?, Phys.\ Rev.\ D 108 (2023) 043534, arXiv:2303.07873.
+\bibitem{Bz} D.~Berkowitz, New solutions to the Bianchi IX Wheeler DeWitt equation and leading order solutions for $\Lambda\ne0$ and a primordial magnetic field, 2019, arXiv:1910.11970; Bianchi IX and VIII quantum cosmology with a cosmological constant, aligned electromagnetic field, and scalar field, 2021, arXiv:2102.02343.
+\bibitem{BP} M.~Bojowald, P.~Petersen, Tunneling dynamics of an oscillating universe model, 2021, arXiv:2110.09491.
+\bibitem{C1} A.~Canli, When does a homogeneous quantum universe have exactly one evolution?, preprint, version 1.1, 2026, \url{https://github.com/arhancanli/quantavane-unique-quantum-cosmology}.
+\bibitem{C3} A.~Canli, The quantum mixmaster universe has exactly one evolution with a scalar field as clock, preprint, version 1.0, 2026, \url{https://github.com/arhancanli/quantavane-quantum-mixmaster}.
+\bibitem{P} A.~Canli, Quantum recollapse with probability one in homogeneous Wheeler--DeWitt cosmology with a scalar field as clock, preprint, version 1.0, 2026, \url{https://github.com/arhancanli/quantavane-quantum-recollapse}.
+\bibitem{TC} A.~Canli, Fast and slow clocks in anisotropic quantum cosmology: what holds for every boundary condition, preprint, version 1.0, 2026, \url{https://github.com/arhancanli/quantavane-two-clocks}.
+\bibitem{Gi} S.~Gielen, Boundary conditions and Hilbert spaces in no-roll quantum cosmology, 2026, arXiv:2606.17163.
+\bibitem{GM1} S.~Gielen, L.~Men\'endez-Pidal, Singularity resolution depends on the clock, Class.\ Quantum Grav.\ 37 (2020) 205018, arXiv:2005.05357.
+\bibitem{GM2} S.~Gielen, L.~Men\'endez-Pidal, Unitarity, clock dependence and quantum recollapse in quantum cosmology, Class.\ Quantum Grav.\ 39 (2022) 075011, arXiv:2109.02660.
+\bibitem{GM4} S.~Gielen, L.~Men\'endez-Pidal, Black hole singularity resolution in unimodular gravity from unitarity, Phys.\ Rev.\ Lett.\ 134 (2025) 101501, arXiv:2409.03006.
+\bibitem{GD} M.~J.~Gotay, J.~Demaret, Quantum cosmological singularities, Phys.\ Rev.\ D 28 (1983) 2402--2413.
+\bibitem{Ka2} T.~Kato, Smooth operators and commutators, Studia Math.\ 31 (1968) 535--546.
+\bibitem{Ka3} T.~Kato, Positive commutators $i[f(P),g(Q)]$, J.\ Funct.\ Anal.\ 96 (1991) 117.
+\bibitem{KKPi} C.~Kiefer, N.~Kwidzinski, W.~Piechocki, On the dynamics of the general Bianchi IX spacetime near the singularity, Eur.\ Phys.\ J.\ C 78 (2018) 691, arXiv:1807.06261.
+\bibitem{KKP} C.~Kiefer, N.~Kwidzinski, D.~Piontek, Singularity avoidance in Bianchi I quantum cosmology, Eur.\ Phys.\ J.\ C 79 (2019) 686, arXiv:1903.04391.
+\bibitem{KKN} A.~Kleinschmidt, M.~Koehn, H.~Nicolai, Supersymmetric quantum cosmological billiards, 2009, arXiv:0907.3048.
+\bibitem{KN} A.~Kleinschmidt, H.~Nicolai, Cosmological quantum billiards, 2009, arXiv:0912.0854.
+\bibitem{LaM} P.~Labra\~na, P.~Medero, Creation of an expanding universe from an oscillating state in quantum cosmology, 2026, arXiv:2612.05936.
+\bibitem{Le91} N.~A.~Lemos, Singular self-adjoint quantum cosmological models in a slow time gauge, Class.\ Quantum Grav.\ 8 (1991) 1303.
+\bibitem{LW} X.-F.~Lin, R.~M.~Wald, Proof of the closed-universe-recollapse conjecture for diagonal Bianchi type-IX cosmologies, Phys.\ Rev.\ D 40 (1989) 3280; for general Bianchi type-IX cosmologies, Phys.\ Rev.\ D 41 (1990) 2444.
+\bibitem{Ma2} D.~Marolf, Observables and a Hilbert space for Bianchi IX, Class.\ Quantum Grav.\ 12 (1995) 1441, arXiv:gr-qc/9409049.
+\bibitem{MiP} C.~W.~Misner, Mixmaster universe, Phys.\ Rev.\ Lett.\ 22 (1969) 1071--1074.
+\bibitem{Mi} C.~W.~Misner, Quantum cosmology. I, Phys.\ Rev.\ 186 (1969) 1319.
+\bibitem{Mor} C.~S.~Morawetz, The decay of solutions of the exterior initial-boundary value problem for the wave equation, Commun.\ Pure Appl.\ Math.\ 14 (1961) 561--568.
+\bibitem{MSS} D.~Mukherjee, H.~S.~Sahota, S.~Shankaranarayanan, Quantum cosmology as a hydrogen atom: discrete $\Lambda$ and cyclic universes from Wheeler--DeWitt quantization, Class.\ Quantum Grav.\ 43 (2026) 035015, arXiv:2601.20286.
+\bibitem{PB} S.~Pal, N.~Banerjee, Anisotropic models are unitary: a rejuvenation of standard quantum cosmology, J.\ Math.\ Phys.\ 57 (2016) 122502, arXiv:1601.00460.
+\bibitem{PA} T.~Paw{\l}owski, A.~Ashtekar, Positive cosmological constant in loop quantum cosmology, Phys.\ Rev.\ D 85 (2012) 064001, arXiv:1112.0360.
+\bibitem{Pu} C.~R.~Putnam, Commutation Properties of Hilbert Space Operators and Related Topics, Springer 1967.
+\bibitem{Sch} B.~F.~Schutz, Hamiltonian theory of a relativistic perfect fluid, Phys.\ Rev.\ D 4 (1971) 3559.
+\bibitem{Si} B.~Simon, Some quantum operators with discrete spectrum but classically continuous spectrum, Ann.\ Phys.\ 146 (1983) 209--220.
+\end{thebibliography}
+\end{document}
